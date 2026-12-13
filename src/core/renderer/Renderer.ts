@@ -1,3 +1,4 @@
+import { logger } from "../../util.js";
 import type { CoreRootElement } from "../CoreRootElement.js";
 import { Compositor } from "../compositor/Compositor.js";
 import { Writer } from "./writer/Writer.js";

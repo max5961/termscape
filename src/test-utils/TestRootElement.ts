@@ -62,6 +62,23 @@ export class TestRootElement extends RootElement {
         },
     });
 
+    private handleQueue = () => {
+        //
+    };
+
+    private handlePostLayout = (grid: Readonly<Grid>) => {
+        const frame = GridConverter.stringifyGrid(grid).output;
+        if (frame !== this.frames[this.frames.length - 1]) {
+            this.frames.push(frame);
+        }
+
+        // the problem with this is that its possible that an op doesn't actually
+        // cause a layout to be calculated
+
+        const op = this.ops.pop();
+        return op ? op() : this.exit();
+    };
+
     public readonly after = Object.freeze({
         testName: (testName: string) => {
             this.afterSettings.testName = testName;
@@ -83,6 +100,7 @@ export class TestRootElement extends RootElement {
             this.afterSettings.interactiveKey = key;
             return this.after;
         },
+        /** TODO */
         compare: (_v: boolean) => {
             return this.after;
         },
@@ -172,16 +190,8 @@ export class TestRootElement extends RootElement {
 
     private printFrame(idx: number, frame: string) {
         const line = "\n" + "─".repeat(process.stdout.columns) + "\n";
-        process.stdout.write(`${line}Frame ${idx} ↓${line}${frame}`);
+        process.stdout.write(
+            `${line}Frame ${idx} ↓ SUITE: '${this.afterSettings.suiteName ?? ""}' --> TEST: '${this.afterSettings.testName}'${line}${frame}`,
+        );
     }
-
-    private handlePostLayout = (grid: Readonly<Grid>) => {
-        const frame = GridConverter.stringifyGrid(grid).output;
-        if (frame !== this.frames[this.frames.length - 1]) {
-            this.frames.push(frame);
-        }
-
-        const op = this.ops.pop();
-        return op ? op() : this.exit();
-    };
 }
