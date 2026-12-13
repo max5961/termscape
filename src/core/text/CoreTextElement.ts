@@ -1,5 +1,3 @@
-import { DefaultStyles } from "../../dom/DefaultStyles.js";
-import type { DomElement } from "../../dom/DomElement.js";
 import { CoreElement } from "../CoreElement.js";
 import { StateChange } from "../renderer/RenderStateChange.js";
 import { Text, TextNode } from "./TextNode.js";
@@ -13,8 +11,8 @@ export class CoreTextElement extends CoreElement {
     private readonly wrapped: Map<number, string[]>;
     private flattened: Text[] | undefined;
 
-    constructor(shell: DomElement) {
-        super(shell, DefaultStyles.Text);
+    constructor(...args: ConstructorParameters<typeof CoreElement>) {
+        super(...args);
         this.textNode = new TextNode({});
         this.wrapped = new Map();
         this.yogaNode.setMeasureFunc(this.setMeasureFunc);

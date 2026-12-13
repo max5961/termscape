@@ -4,9 +4,6 @@ import { TestRootElement } from "../test-utils/TestRootElement.js";
 import { BoxElement } from "./BoxElement.js";
 import { RootElement } from "./RootElement.js";
 
-// typescript doesn't allow stripInternal on object literals, so the singleton
-// route was necessary here
-
 class Create {
     root = (setup?: RuntimeSetup) => {
         return new RootElement((shell) => {
@@ -26,4 +23,6 @@ class Create {
     };
 }
 
+// typescript doesn't allow stripInternal on object literals, so the singleton
+// route was necessary here
 export const create = new Create();

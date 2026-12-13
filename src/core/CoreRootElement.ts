@@ -10,6 +10,7 @@ import { Renderer } from "./renderer/Renderer.js";
 import { Runtime, type IRuntime } from "./runtime/Runtime.js";
 import { Events, type EventsCallback } from "./Events.js";
 import type { CoreRootEvents } from "../Types.js";
+import { Draw } from "../dom/Draw.js";
 
 export type RuntimeSetup = Partial<IRuntime & { startOnCreate: boolean }>;
 
@@ -22,7 +23,7 @@ export class CoreRootElement extends CoreElement implements IRootEmulator {
     private readonly scheduler: Scheduler;
 
     constructor(shell: DomElement, setup: RuntimeSetup) {
-        super(shell, DefaultStyles.Root);
+        super(shell, DefaultStyles.Root, Draw.Root);
         this.root = new RealRoot(this);
         this.runtime = new Runtime(this, setup);
         this.canvas = new RootCanvas(this);

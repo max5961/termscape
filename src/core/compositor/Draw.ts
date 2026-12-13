@@ -1,17 +1,14 @@
 import type { Canvas } from "../canvas/Canvas.js";
 import type { CoreElement } from "../CoreElement.js";
-import { DrawBox } from "./DrawBox.js";
 
 export class Draw {
     private layers: Map<number, (() => unknown)[]>;
     private ops: (() => unknown)[] | undefined;
     private lowestLayer: number;
-    private box: DrawBox;
 
     constructor() {
         this.layers = new Map();
         this.lowestLayer = 0;
-        this.box = new DrawBox(this);
     }
 
     public reset() {
@@ -44,12 +41,8 @@ export class Draw {
         this.lowestLayer = Math.min(this.lowestLayer, zIndex);
 
         if (!this.layers.get(zIndex)) {
-            return this.layers.set(zIndex, [() => this.compose(core, canvas)]);
+            return this.layers.set(zIndex, [() => core.draw(canvas)]);
         }
-        this.layers.get(zIndex)!.push(() => this.compose(core, canvas));
-    }
-
-    private compose(core: CoreElement, canvas: Canvas) {
-        this.box.compose(core, canvas);
+        this.layers.get(zIndex)!.push(() => core.draw(canvas));
     }
 }
