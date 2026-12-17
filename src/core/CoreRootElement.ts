@@ -7,12 +7,10 @@ import { Scheduler } from "./Scheduler.js";
 import { RootCanvas } from "./canvas/RootCanvas.js";
 import { StateChange } from "./renderer/RenderStateChange.js";
 import { Renderer } from "./renderer/Renderer.js";
-import { Runtime, type IRuntime } from "./runtime/Runtime.js";
+import { Runtime, type RuntimeSetup } from "./runtime/Runtime.js";
 import { Events, type EventsCallback } from "./Events.js";
 import type { CoreRootEvents } from "../Types.js";
 import { Draw } from "../dom/Draw.js";
-
-export type RuntimeSetup = Partial<IRuntime & { startOnCreate: boolean }>;
 
 export class CoreRootElement extends CoreElement implements IRootEmulator {
     public override readonly root: RealRoot;

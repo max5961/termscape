@@ -1,7 +1,7 @@
 import type { DrawInstructions } from "./DrawEffect.js";
-import { getBorder } from "../../Boxes.js";
+import { getBorder } from "../Boxes.js";
 
-export const borders: DrawInstructions = (core, canvas) => {
+export const borders: DrawInstructions = function (core, canvas) {
     if (!core.shadow.borderStyle) return;
 
     const width = core.shadow.computedWidth;

@@ -1,17 +1,11 @@
-import {
-    type DrawInstructions,
-    DrawEffect,
-} from "../core/compositor/effects/DrawEffect.js";
+import { type DrawInstructions, DrawEffect } from "../core/draw/DrawEffect.js";
 
 export const Draw = {
     Box: (core, canvas) => {
-        DrawEffect.background(core, canvas);
-        DrawEffect.borders(core, canvas);
-    },
-
-    Root: (core, canvas) => {
         DrawEffect.standardBox(core, canvas);
     },
+
+    Root: (_core, _canvas) => {},
 
     Text: (_core, _canvas) => {
         //

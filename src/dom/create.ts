@@ -1,4 +1,5 @@
-import { CoreRootElement, type RuntimeSetup } from "../core/CoreRootElement.js";
+import { CoreRootElement } from "../core/CoreRootElement.js";
+import type { RuntimeSetup } from "../core/runtime/Runtime.js";
 import { CoreTestRootElement } from "../test-utils/CoreTestRoot.js";
 import { TestRootElement } from "../test-utils/TestRootElement.js";
 import { BoxElement } from "./BoxElement.js";

@@ -57,3 +57,8 @@ export type CreateCore<T extends CoreElement> = (shell: DomElement) => T;
 export type ColorHint = "#" | "rgb()";
 export type AnsiColor = keyof typeof Ansi.color;
 export type Color = ColorHint | AnsiColor | (string & {});
+
+export type Title = {
+    textContent: string;
+    color?: Color;
+};

@@ -1,4 +1,10 @@
 import type {
+    ICoreProps,
+    IProps,
+    IRootProps,
+    ITitleProps,
+} from "../core/props/IProps.js";
+import type {
     IBackgroundStyle,
     IDimensionStyle,
     IEdgeStyle,
@@ -23,4 +29,12 @@ export namespace DomStyle {
         | keyof IEdgeStyle;
 
     export type Text = keyof ITextStyle;
+}
+
+export type Props<T extends keyof IProps> = Pick<IProps, T>;
+
+export namespace DomProps {
+    export type Root = keyof ICoreProps | keyof IRootProps;
+    export type Box = keyof ICoreProps | keyof ITitleProps;
+    export type Text = keyof ICoreProps;
 }

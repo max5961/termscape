@@ -1,4 +1,5 @@
-import { CoreRootElement, type RuntimeSetup } from "../core/CoreRootElement.js";
+import { CoreRootElement } from "../core/CoreRootElement.js";
+import type { RuntimeSetup } from "../core/runtime/Runtime.js";
 import type { DomElement } from "../dom/DomElement.js";
 import { MockStdin } from "./MockStdin.js";
 import { MockStdout } from "./MockStdout.js";
