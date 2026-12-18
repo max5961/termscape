@@ -1,7 +1,7 @@
 import type { CoreElement } from "../CoreElement.js";
 
 export class DrawOrder {
-    private _layers: Map<number, CoreElement[]>;
+    private readonly _layers: Map<number, CoreElement[]>;
     private _ops: (() => unknown)[] | undefined;
 
     constructor() {

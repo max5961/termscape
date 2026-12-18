@@ -20,29 +20,22 @@ export class Compositor {
         this.hasComposed = false;
     }
 
-    public compose(bitmask: StateChange): Readonly<Grid> {
+    public nextFrame(bitmask: StateChange): Readonly<Grid> {
         bitmask = this.stripRendererSpecificFlags(bitmask);
         bitmask = this.resolveLayoutChangeFlag(bitmask);
 
         if (this.styleChange(bitmask)) {
-            return this.redrawFrame();
+            return this.drawFromCachedComposition();
         }
 
-        return this.rebuildFrame();
+        return this.drawFromNewComposition();
     }
 
     public getDomRects() {
         //
     }
 
-    private calculateYogaLayout() {
-        const width = this.root.stdout.columns;
-        const height = undefined;
-        const direction = Yg.DIRECTION_LTR;
-        this.root.yogaNode.calculateLayout(width, height, direction);
-    }
-
-    private build(canvas: Canvas = this.canvas, relZIndex = 0) {
+    private compose(canvas: Canvas = this.canvas, relZIndex = 0) {
         const core = canvas.core;
         if (core.shadow.display === "none") return;
 
@@ -59,28 +52,35 @@ export class Compositor {
                 child.canvas.constrainToLayout(canvas);
             }
 
-            this.build(child.canvas, zIndex);
+            this.compose(child.canvas, zIndex);
         }
     }
 
-    private redrawFrame() {
+    private drawFromCachedComposition() {
         this.canvas.clearGrid();
-        return this.createFrame();
+        return this.drawToCanvas();
     }
 
-    private rebuildFrame() {
+    private drawFromNewComposition() {
         this.calculateYogaLayout();
         this.drawOrder.reset();
         this.canvas.resetGrid();
-        this.build();
-        return this.createFrame();
+        this.compose();
+        return this.drawToCanvas();
     }
 
-    private createFrame() {
+    private drawToCanvas() {
         const ops = this.drawOrder.ops;
         ops.forEach((op) => op());
         this.canvas.removeTrailingWhitespace();
         return this.canvas.cloneGrid();
+    }
+
+    private calculateYogaLayout() {
+        const width = this.root.stdout.columns;
+        const height = undefined;
+        const direction = Yg.DIRECTION_LTR;
+        this.root.yogaNode.calculateLayout(width, height, direction);
     }
 
     /**

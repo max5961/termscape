@@ -1,4 +1,3 @@
-import { logger } from "../../util.js";
 import type { CoreRootElement } from "../CoreRootElement.js";
 import { Compositor } from "../compositor/Compositor.js";
 import { Writer } from "./writer/Writer.js";
@@ -23,7 +22,7 @@ export class Renderer {
     public render = (bitmask: number) => {
         if (!this.root.runtime.isActive) return;
 
-        const grid = this.compositor.compose(bitmask);
+        const grid = this.compositor.nextFrame(bitmask);
         const capturedOutput = this.getCapturedOutput();
         this._layoutHeight = grid.length;
 
