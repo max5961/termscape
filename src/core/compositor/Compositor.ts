@@ -28,7 +28,7 @@ export class Compositor {
             return this.redrawFrame();
         }
 
-        return this.recomposeFrame();
+        return this.rebuildFrame();
     }
 
     public getDomRects() {
@@ -68,7 +68,7 @@ export class Compositor {
         return this.createFrame();
     }
 
-    private recomposeFrame() {
+    private rebuildFrame() {
         this.calculateYogaLayout();
         this.drawOrder.reset();
         this.canvas.resetGrid();

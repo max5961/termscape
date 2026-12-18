@@ -1,6 +1,6 @@
-import type { DrawInstructions } from "./DrawEffect.js";
+import type { DrawFn } from "../../Types.js";
 
-export const titles: DrawInstructions = function (core, canvas) {
+export const titles: DrawFn = (core, canvas) => {
     if (core.props.getProp("titleTopRight")) titleTopRight(core, canvas);
     if (core.props.getProp("titleTopCenter")) titleTopCenter(core, canvas);
     if (core.props.getProp("titleTopLeft")) titleTopLeft(core, canvas);
@@ -9,7 +9,7 @@ export const titles: DrawInstructions = function (core, canvas) {
     if (core.props.getProp("titleBottomRight")) titleBottomRight(core, canvas);
 };
 
-const titleTopLeft: DrawInstructions = function (core, canvas) {
+const titleTopLeft: DrawFn = (core, canvas) => {
     const title = core.props.getProp("titleTopLeft")!;
     const maxLen = canvas.ygWidth - 2;
 
@@ -23,7 +23,7 @@ const titleTopLeft: DrawInstructions = function (core, canvas) {
     }
 };
 
-const titleTopCenter: DrawInstructions = function (core, canvas) {
+const titleTopCenter: DrawFn = (core, canvas) => {
     const title = core.props.getProp("titleTopCenter")!;
     const maxLen = canvas.ygWidth - 2;
 
@@ -38,7 +38,7 @@ const titleTopCenter: DrawInstructions = function (core, canvas) {
     }
 };
 
-const titleTopRight: DrawInstructions = function (core, canvas) {
+const titleTopRight: DrawFn = (core, canvas) => {
     const title = core.props.getProp("titleTopRight")!;
     const maxLen = canvas.ygWidth - 2;
 
@@ -52,14 +52,14 @@ const titleTopRight: DrawInstructions = function (core, canvas) {
     }
 };
 
-const titleBottomLeft: DrawInstructions = function (_core, _canvas) {
+const titleBottomLeft: DrawFn = function (_core, _canvas) {
     //
 };
 
-const titleBottomCenter: DrawInstructions = function (_core, _canvas) {
+const titleBottomCenter: DrawFn = function (_core, _canvas) {
     //
 };
 
-const titleBottomRight: DrawInstructions = function (_core, _canvas) {
+const titleBottomRight: DrawFn = function (_core, _canvas) {
     //
 };

@@ -1,10 +1,9 @@
 import { Yg } from "../Constants.js";
-import type { YogaNode } from "../Types.js";
+import type { DrawFn, ThisifyFirstParam, YogaNode } from "../Types.js";
 import type { DomElement } from "../dom/DomElement.js";
 import { RootEmulator } from "./RootEmulator.js";
 import { TreeNode } from "./TreeNode.js";
 import type { Canvas } from "./canvas/Canvas.js";
-import type { DrawInstructions, DrawMethod } from "./draw/DrawEffect.js";
 import type { IProps } from "./props/IProps.js";
 import { Props } from "./props/Props.js";
 import type { IStyle } from "./style/IStyle.js";
@@ -20,9 +19,9 @@ export class CoreElement {
     public readonly virtual: VirtualStyle;
     public readonly props: Props;
     public canvas: Canvas | undefined;
-    public draw: DrawMethod;
+    public draw: ThisifyFirstParam<DrawFn>;
 
-    constructor(shell: DomElement, defaults: IStyle, drawInstructions: DrawInstructions) {
+    constructor(shell: DomElement, defaults: IStyle, drawFn: DrawFn) {
         this.shell = shell;
         this.yogaNode = Yg.Node.create();
         this.root = new RootEmulator(this);
@@ -31,7 +30,7 @@ export class CoreElement {
         this.virtual = new VirtualStyle(defaults, this.shadow);
         this.props = new Props(this);
         this.draw = (canvas: Canvas, isLowestLayer?: boolean) => {
-            drawInstructions(this, canvas, isLowestLayer);
+            drawFn(this, canvas, isLowestLayer);
         };
     }
 

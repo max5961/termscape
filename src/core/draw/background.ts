@@ -1,7 +1,11 @@
-import type { DrawInstructions } from "./DrawEffect.js";
+import type { DrawFn } from "../../Types.js";
 
-export const background: DrawInstructions = (core, canvas) => {
-    if (!core.shadow.backgroundColor && !core.shadow.backgroundStyle) return;
+export const background: DrawFn = (core, canvas, isLowestLayer) => {
+    if (!isLowestLayer) {
+        clearBackground(core, canvas);
+    } else if (!core.shadow.backgroundColor && !core.shadow.backgroundStyle) {
+        return;
+    }
 
     const pen = canvas.getPen();
     const height = canvas.ygHeight;
@@ -12,5 +16,13 @@ export const background: DrawInstructions = (core, canvas) => {
     for (let y = 0; y < height; ++y) {
         pen.moveTo(0, y);
         pen.draw(" ", "r", width);
+    }
+};
+
+export const clearBackground: DrawFn = (_core, canvas) => {
+    const pen = canvas.getPen();
+    for (let y = 0; y < canvas.ygHeight; ++y) {
+        pen.moveTo(0, y);
+        pen.draw(" ", "r", canvas.ygWidth);
     }
 };

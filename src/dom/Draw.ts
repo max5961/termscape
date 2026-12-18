@@ -1,8 +1,9 @@
-import { type DrawInstructions, DrawEffect } from "../core/draw/DrawEffect.js";
+import type { DrawFn } from "../Types.js";
+import { DrawEffect } from "../core/draw/DrawEffect.js";
 
 export const Draw = {
-    Box: (core, canvas) => {
-        DrawEffect.standardBox(core, canvas);
+    Box: (core, canvas, isLowestLayer) => {
+        DrawEffect.standardBox(core, canvas, isLowestLayer);
     },
 
     Root: (_core, _canvas) => {},
@@ -10,4 +11,4 @@ export const Draw = {
     Text: (_core, _canvas) => {
         //
     },
-} as const satisfies Record<string, DrawInstructions>;
+} as const satisfies Record<string, DrawFn>;

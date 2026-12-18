@@ -62,3 +62,13 @@ export type Title = {
     textContent: string;
     color?: Color;
 };
+
+export type DrawFn = (
+    core: CoreElement,
+    canvas: Canvas,
+    isLowestLayer?: boolean,
+) => unknown;
+
+export type ThisifyFirstParam<T> = T extends (first: infer F, ...args: infer A) => infer R
+    ? (this: F, ...args: A) => R
+    : never;
