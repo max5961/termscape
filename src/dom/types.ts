@@ -1,9 +1,4 @@
-import type {
-    ICoreProps,
-    IProps,
-    IRootProps,
-    ITitleProps,
-} from "../core/props/IProps.js";
+import type { ICoreProps, IProps, ITitleProps } from "../core/props/IProps.js";
 import type {
     IBackgroundStyle,
     IDimensionStyle,
@@ -18,10 +13,13 @@ import type {
 import type { DrawFn } from "../Types.js";
 import type { DomElement } from "./DomElement.js";
 
-export interface ConfigureElement<S extends IStyle, P extends IProps> {
-    children?: DomElement[];
-    style?: S;
-    props?: P;
+export interface ConfigureElement<
+    S extends keyof IStyle = keyof IStyle,
+    P extends keyof IProps = keyof IProps,
+> {
+    children?: DomElement[] | (() => DomElement[]);
+    style?: Style<S>;
+    props?: Props<P>;
 }
 
 export type ShellSpec = {
@@ -49,7 +47,9 @@ export namespace DomStyle {
 }
 
 export namespace DomProps {
-    export type Root = keyof ICoreProps | keyof IRootProps;
     export type Box = keyof ICoreProps | keyof ITitleProps;
+
+    export type Root = keyof ICoreProps;
+
     export type Text = keyof ICoreProps;
 }
