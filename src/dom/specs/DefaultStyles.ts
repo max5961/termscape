@@ -1,4 +1,4 @@
-import type { IStyle } from "../core/style/IStyle.js";
+import type { IStyle } from "../../core/style/IStyle.js";
 
 export class DefaultStyles {
     public static readonly DomElement: IStyle = {

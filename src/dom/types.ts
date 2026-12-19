@@ -15,8 +15,23 @@ import type {
     IStyle,
     ITextStyle,
 } from "../core/style/IStyle.js";
+import type { DrawFn } from "../Types.js";
+import type { DomElement } from "./DomElement.js";
+
+export interface ConfigureElement<S extends IStyle, P extends IProps> {
+    children?: DomElement[];
+    style?: S;
+    props?: P;
+}
+
+export type ShellSpec = {
+    DefaultStyle: IStyle;
+    DefaultProps: IProps;
+    Draw: DrawFn;
+};
 
 export type Style<T extends keyof IStyle> = Pick<IStyle, T>;
+export type Props<T extends keyof IProps> = Pick<IProps, T>;
 
 export namespace DomStyle {
     export type Box =
@@ -28,10 +43,10 @@ export namespace DomStyle {
         | keyof IOverflowStyle
         | keyof IEdgeStyle;
 
+    export type Root = keyof IBackgroundStyle;
+
     export type Text = keyof ITextStyle;
 }
-
-export type Props<T extends keyof IProps> = Pick<IProps, T>;
 
 export namespace DomProps {
     export type Root = keyof ICoreProps | keyof IRootProps;

@@ -5,9 +5,13 @@ export class Props {
     private host: CoreElement;
     private props: IProps;
 
-    constructor(host: CoreElement) {
+    constructor(host: CoreElement, defaultProps: IProps = {}) {
         this.host = host;
         this.props = {};
+
+        for (const key in defaultProps) {
+            this.setProp(key as keyof IProps, defaultProps[key as keyof IProps]);
+        }
     }
 
     public getProp<T extends keyof IProps>(prop: T): IProps[T] {

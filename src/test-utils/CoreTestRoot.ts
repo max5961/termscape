@@ -1,6 +1,7 @@
 import { CoreRootElement } from "../core/CoreRootElement.js";
 import type { RuntimeSetup } from "../core/runtime/Runtime.js";
 import type { DomElement } from "../dom/DomElement.js";
+import { Specs } from "../dom/specs/Specs.js";
 import { MockStdin } from "./MockStdin.js";
 import { MockStdout } from "./MockStdout.js";
 
@@ -42,7 +43,7 @@ export class CoreTestRootElement extends CoreRootElement {
         setup: RuntimeSetup,
         stdoutDim: { rows: number; columns: number },
     ) {
-        super(shell, {
+        super(shell, Specs.Root, {
             ...setup,
             stdin: new MockStdin(),
             stdout: new MockStdout(stdoutDim),

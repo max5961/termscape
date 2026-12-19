@@ -1,12 +1,12 @@
 import fs from "node:fs";
 import path from "node:path";
 import { RootElement } from "../dom/RootElement.js";
-import type { CreateCore } from "../Types.js";
 import type { CoreTestRootElement } from "./CoreTestRoot.js";
 import type { MockStdin } from "./MockStdin.js";
 import type { MockStdout } from "./MockStdout.js";
 import { GridConverter } from "../core/renderer/GridConverter.js";
 import type { Grid } from "../core/canvas/types.js";
+import type { RuntimeSetup } from "../core/runtime/Runtime.js";
 
 type After = {
     testName?: string;
@@ -28,8 +28,8 @@ export class TestRootElement extends RootElement {
     private ops: (() => unknown)[] = [];
     private afterSettings: After = {};
 
-    constructor(createCore: CreateCore<CoreTestRootElement>) {
-        super(createCore);
+    constructor(setup: RuntimeSetup) {
+        super(setup);
         this._core.on("post-layout", this.handlePostLayout);
         this._core.on("end-runtime", this.handleAfter);
     }

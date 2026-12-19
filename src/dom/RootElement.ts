@@ -1,20 +1,22 @@
 import { CoreRootElement } from "../core/CoreRootElement.js";
 import { DomElement } from "./DomElement.js";
-import type { IRuntime } from "../core/runtime/Runtime.js";
-import type { DomStyle } from "./types.js";
-import type { CreateCore } from "../Types.js";
+import type { IRuntime, RuntimeSetup } from "../core/runtime/Runtime.js";
+import { Specs } from "./specs/Specs.js";
 
 interface IRootElement {
     readonly runtime: IRuntime;
 }
 
-export class RootElement extends DomElement<DomStyle.Box> implements IRootElement {
+export class RootElement
+    extends DomElement<Specs.Root.Style, Specs.Root.Props>
+    implements IRootElement
+{
     protected override readonly _core: CoreRootElement;
     private readonly _runtimeController: IRuntime;
 
-    constructor(createCore: CreateCore<CoreRootElement>) {
+    constructor(setup: RuntimeSetup) {
         super();
-        this._core = createCore(this);
+        this._core = new CoreRootElement(this, Specs.Root, setup);
         this._runtimeController = this._core.runtime.createController();
     }
 

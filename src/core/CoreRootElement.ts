@@ -1,6 +1,4 @@
 import type { Action, MouseEvent } from "term-keymap";
-import { DefaultStyles } from "../dom/DefaultStyles.js";
-import type { DomElement } from "../dom/DomElement.js";
 import { CoreElement } from "./CoreElement.js";
 import { RealRoot, type IRootEmulator } from "./RootEmulator.js";
 import { Scheduler } from "./Scheduler.js";
@@ -10,7 +8,8 @@ import { Renderer } from "./renderer/Renderer.js";
 import { Runtime, type RuntimeSetup } from "./runtime/Runtime.js";
 import { Events, type EventsCallback } from "./Events.js";
 import type { CoreRootEvents } from "../Types.js";
-import { Draw } from "../dom/Draw.js";
+import type { DomElement } from "../dom/DomElement.js";
+import type { ShellSpec } from "../dom/types.js";
 
 export class CoreRootElement extends CoreElement implements IRootEmulator {
     public override readonly root: RealRoot;
@@ -20,8 +19,8 @@ export class CoreRootElement extends CoreElement implements IRootEmulator {
     public readonly events: Events<CoreRootEvents>;
     private readonly scheduler: Scheduler;
 
-    constructor(shell: DomElement, setup: RuntimeSetup) {
-        super(shell, DefaultStyles.Root, Draw.Root);
+    constructor(shell: DomElement, spec: ShellSpec, setup: RuntimeSetup) {
+        super(shell, spec);
         this.root = new RealRoot(this);
         this.runtime = new Runtime(this, setup);
         this.canvas = new RootCanvas(this);

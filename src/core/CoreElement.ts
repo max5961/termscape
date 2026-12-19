@@ -1,12 +1,12 @@
 import { Yg } from "../Constants.js";
 import type { DrawFn, ThisifyFirstParam, YogaNode } from "../Types.js";
 import type { DomElement } from "../dom/DomElement.js";
+import type { ShellSpec } from "../dom/types.js";
 import { RootEmulator } from "./RootEmulator.js";
 import { TreeNode } from "./TreeNode.js";
 import type { Canvas } from "./canvas/Canvas.js";
 import type { IProps } from "./props/IProps.js";
 import { Props } from "./props/Props.js";
-import type { IStyle } from "./style/IStyle.js";
 import { ShadowStyle } from "./style/ShadowStyle.js";
 import { VirtualStyle } from "./style/VirtualStyle.js";
 
@@ -21,16 +21,16 @@ export class CoreElement {
     public canvas: Canvas | undefined;
     public draw: ThisifyFirstParam<DrawFn>;
 
-    constructor(shell: DomElement, defaults: IStyle, drawFn: DrawFn) {
+    constructor(shell: DomElement, spec: ShellSpec) {
         this.shell = shell;
         this.yogaNode = Yg.Node.create();
         this.root = new RootEmulator(this);
         this.treeNode = new TreeNode(this);
         this.shadow = new ShadowStyle(this);
-        this.virtual = new VirtualStyle(defaults, this.shadow);
-        this.props = new Props(this);
+        this.virtual = new VirtualStyle(spec.DefaultStyle, this.shadow);
+        this.props = new Props(this, spec.DefaultProps);
         this.draw = (canvas: Canvas, isLowestLayer?: boolean) => {
-            drawFn(this, canvas, isLowestLayer);
+            spec.Draw(this, canvas, isLowestLayer);
         };
     }
 
