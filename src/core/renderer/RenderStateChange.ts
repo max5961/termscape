@@ -1,4 +1,5 @@
 export const enum StateChange {
+    None = 0,
     Layout = 1 << 0,
     Style = 1 << 1,
     Scroll = 1 << 2,

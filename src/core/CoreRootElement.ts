@@ -43,7 +43,7 @@ export class CoreRootElement extends CoreElement implements IRootEmulator {
 
     public handleResize = () => {
         this.canvas.updateRootConstraints();
-        this.scheduler.scheduleRender(StateChange.Resize);
+        this.scheduler.scheduleRender();
     };
 
     public handleCapturedOutput = (data: string) => {
