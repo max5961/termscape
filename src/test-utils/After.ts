@@ -2,14 +2,15 @@ import fs from "node:fs";
 import path from "node:path";
 
 export type AfterConfig = {
-    testName?: string;
-    suiteName?: string;
-    write?: "actual" | "expected";
+    category?: string;
+    name?: string;
+    port?: boolean;
     replay?:
         | "static"
         | "interactive"
+        | "none"
         | {
-              type: "static" | "interactive";
+              type: "static" | "interactive" | "none";
               nextKey?: string;
               prevKey?: string;
               quitKey?: string;
@@ -22,6 +23,11 @@ export type AfterConfig = {
     // replaySource?: "actual" | "expected";
 };
 
+type TestID = {
+    category: string;
+    name: string;
+};
+
 export class After {
     private readonly frames: string[];
     private readonly config: AfterConfig;
@@ -31,10 +37,11 @@ export class After {
         this.config = config;
     }
 
-    private static Frame = "\n$$$$FRAME$$$$\n";
+    private static FrameSeparator = "\n" + "[FRAME_SEPARATOR]--".padStart(80, "-") + "\n";
 
-    public run() {
-        this.handleReplay();
+    public async run() {
+        await this.handleReplay();
+        this.port();
     }
 
     private handleReplay() {
@@ -43,6 +50,8 @@ export class After {
             typeof this.config.replay === "object"
                 ? this.config.replay.type
                 : this.config.replay;
+
+        if (replayType === "none") return;
         return replayType === "static"
             ? this.handleStaticReplay()
             : this.handleInteractiveReplay();
@@ -69,41 +78,50 @@ export class After {
             `Interactive replay mode.\n  [${nextKey}]       next frame\n  [${prevKey}]       previous frame\n  [${quitKey}]       quit\n  [any key] start replay\n`,
         );
 
-        let i = -1;
-        const handleData = (buf: Buffer) => {
-            const key = buf.toString();
-            if (key === quitKey || buf[0] === 3) {
+        return new Promise<void>((res) => {
+            let i = -1;
+            const handleData = (buf: Buffer) => {
+                const key = buf.toString();
+                if (key === quitKey || buf[0] === 3) {
+                    return exit();
+                }
+
+                const prevIdx = i;
+                const dx = key === nextKey ? +1 : key === prevKey ? -1 : 0;
+                i = Math.max(0, i + dx);
+                i = Math.min(i, this.frames.length - 1);
+
+                // prevent being allowed to reprint the same frame
+                if (prevIdx === i) return;
+
+                const frame = this.frames[i];
+                if (frame) {
+                    this.printFrame(frame, i + 1, { lastFrame: false });
+                }
+            };
+
+            const exit = () => {
+                process.stdin.setRawMode(true);
+                process.stdin.off("data", handleData);
+                process.stdin.pause();
                 process.stdout.write("\n");
-                process.exit();
-            }
+                res();
+            };
 
-            const prevIdx = i;
-            const dx = key === nextKey ? +1 : key === prevKey ? -1 : 0;
-            i = Math.max(0, i + dx);
-            i = Math.min(i, this.frames.length - 1);
-
-            // prevent being allowed to reprint the same frame
-            if (prevIdx === i) return;
-
-            const frame = this.frames[i];
-            if (frame) {
-                this.printFrame(frame, i + 1, { lastFrame: false });
-            }
-        };
-
-        process.stdin.setRawMode(true);
-        process.stdin.on("data", handleData);
+            process.stdin.setRawMode(true);
+            process.stdin.on("data", handleData);
+        });
     }
 
     private printFrame(frame: string, frameIdx: number, opts = { lastFrame: false }) {
         const line = "\n" + "─".repeat(process.stdout.columns) + "\n";
 
-        let output = `${line}Frame ${frameIdx} / ${this.frames.length} ↓`;
-        if (this.config.suiteName) {
-            output += ` SUITE: '${this.config.suiteName}'`;
-        }
-        if (this.config.testName) {
-            output += ` ⇛ TEST: '${this.config.testName}'`;
+        const id = this.createTestID();
+
+        let output = `${line}FrameSeparator ${frameIdx} / ${this.frames.length} ↓`;
+        output += ` CATEGORY: '${id.category}'`;
+        if (this.config.name) {
+            output += ` ⇛ NAME: '${id.name}'`;
         }
         output += `${line}${frame}`;
 
@@ -114,25 +132,47 @@ export class After {
         process.stdout.write(output);
     }
 
-    private writeFile(
-        suiteName: undefined | string,
-        testName: string,
-        extension: string,
-    ) {
-        const contents = this.frames.join(After.Frame);
+    private decodeFileName(fname: string): TestID {
+        fname = path.parse(fname).name;
+        const sp = fname.split(".");
+        const name = sp.pop()!;
+        const category = sp.join(".")!;
+        return { name, category };
+    }
 
-        // ensure snapshots directory exists
+    private createTestID(): TestID {
+        const category = (this.config.category ?? "uncategorized")
+            .split(" ")
+            .join("-")
+            .toLowerCase()
+            .replaceAll(/\.+/gm, " ")
+            .trim()
+            .split(" ")
+            .join(".");
+
+        const name = (this.config.name ?? Date.now().toString())
+            .split(" ")
+            .join("-")
+            .toLowerCase();
+
+        return { category, name };
+    }
+
+    private writeFile(extension: "actual" | "expected") {
+        const contents = this.frames.join(After.FrameSeparator);
         const snapshots = path.join(process.cwd(), "snapshots");
+        const id = this.createTestID();
+        const fname = `${id.category}.${id.name}.${extension}`;
+        const fpath = path.join(snapshots, fname);
+
+        process.stdout.write(`\nwriting frames:\n  ${fpath}\n`);
+
         fs.mkdirSync(snapshots, { recursive: true });
-
-        // suiteName and testName are always snake_case
-        // suite name is always uppercase (if provided)
-        suiteName = suiteName?.split(" ").join("_").toUpperCase();
-        // testName is always lowercase
-        testName = testName.split(" ").join("_").toLowerCase();
-
-        const fileName = `${suiteName ? suiteName + "_" : ""}${testName}.${extension}`;
-        const fpath = `${snapshots}/${fileName}`;
         fs.writeFileSync(fpath, contents, "utf8");
+    }
+
+    private port() {
+        if (!this.config.port) return;
+        this.writeFile("expected");
     }
 }
