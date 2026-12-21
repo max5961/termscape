@@ -75,7 +75,7 @@ export class After {
         }
 
         process.stdout.write(
-            `Interactive replay mode.\n  [${nextKey}]       next frame\n  [${prevKey}]       previous frame\n  [${quitKey}]       quit\n  [any key] start replay\n`,
+            `Interactive replay mode\n  [${nextKey}]       next frame\n  [${prevKey}]       previous frame\n  [${quitKey}]       quit\n  [any key] start replay\n`,
         );
 
         return new Promise<void>((res) => {
@@ -118,11 +118,8 @@ export class After {
 
         const id = this.createTestID();
 
-        let output = `${line}FrameSeparator ${frameIdx} / ${this.frames.length} ↓`;
-        output += ` CATEGORY: '${id.category}'`;
-        if (this.config.name) {
-            output += ` ⇛ NAME: '${id.name}'`;
-        }
+        let output = `${line}Frame ${frameIdx} / ${this.frames.length}  │  `;
+        output += `${id.category} ⇛ ${id.name}`;
         output += `${line}${frame}`;
 
         if (opts.lastFrame) {
