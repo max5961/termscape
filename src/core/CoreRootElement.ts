@@ -5,9 +5,9 @@ import { Scheduler } from "./Scheduler.js";
 import { RootCanvas } from "./canvas/RootCanvas.js";
 import { StateChange } from "./renderer/RenderStateChange.js";
 import { Renderer } from "./renderer/Renderer.js";
-import { Runtime, type RuntimeSetup } from "./runtime/Runtime.js";
+import { Runtime } from "./runtime/Runtime.js";
 import { Events, type EventsCallback } from "./Events.js";
-import type { CoreRootEvents } from "../Types.js";
+import type { CoreRootEvents, RuntimeSetup } from "../Types.js";
 import type { DomElement } from "../dom/DomElement.js";
 import type { ShellSpec } from "../dom/types.js";
 
@@ -17,7 +17,7 @@ export class CoreRootElement extends CoreElement implements IRootEmulator {
     public readonly renderer: Renderer;
     public readonly runtime: Runtime;
     public readonly events: Events<CoreRootEvents>;
-    private readonly scheduler: Scheduler;
+    public readonly scheduler: Scheduler;
 
     constructor(shell: DomElement, spec: ShellSpec, setup: RuntimeSetup) {
         super(shell, spec);
@@ -43,7 +43,7 @@ export class CoreRootElement extends CoreElement implements IRootEmulator {
 
     public handleResize = () => {
         this.canvas.updateRootConstraints();
-        this.scheduler.scheduleRender();
+        this.scheduler.scheduleRender(StateChange.Resize);
     };
 
     public handleCapturedOutput = (data: string) => {

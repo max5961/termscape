@@ -11,7 +11,7 @@ export class TaskQueue {
         this.q = [];
     }
 
-    public pushTask(task: TaskOp[]): number {
+    public createTask(task: TaskOp[]): number {
         const id = ++this.nextId;
         this.tasks.set(id, task);
         this.q.push(id);

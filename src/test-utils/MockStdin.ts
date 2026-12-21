@@ -7,13 +7,13 @@ export interface IMockStdin {
 export class MockStdin implements StdinLike, IMockStdin {
     private dataHandlers = new Set<(buf: Buffer) => unknown>();
 
-    public sendStdinData(data: Buffer | string) {
+    public sendStdinData = (data: Buffer | string) => {
         if (typeof data === "string") {
             data = Buffer.from(data);
         }
 
         this.dataHandlers.forEach((cb) => cb(data));
-    }
+    };
 
     get isTTY() {
         return true;

@@ -1,4 +1,4 @@
-import type { ProcessLike, StdinLike, StdoutLike, WriteMode } from "../../Types.js";
+import type { IRuntime, RuntimeSetup } from "../../Types.js";
 import type { _Pick } from "../../util.js";
 import type { CoreRootElement } from "../CoreRootElement.js";
 import { StateChange } from "../renderer/RenderStateChange.js";
@@ -7,23 +7,6 @@ import { RuntimeLifecycle } from "./RuntimeLifecycle.js";
 import { RuntimeMutableEffect } from "./RuntimeMutableEffect.js";
 import { RuntimeStdinEffect } from "./RuntimeStdinEffect.js";
 import { StdinProcessor } from "./StdinProcessor.js";
-
-export interface IRuntime {
-    readonly process: ProcessLike;
-    readonly stdout: StdoutLike;
-    readonly stdin: StdinLike;
-    altScreen: boolean;
-    mouse: boolean;
-    mouseMode: 0 | 3;
-    kittyKeyboard: boolean;
-    debounceMs: number;
-    writeMode: WriteMode;
-    exitOnCtrlC: boolean;
-    exitForcesEndProc: boolean;
-    ambiWidth: 1 | 2;
-}
-
-export type RuntimeSetup = Partial<IRuntime & { startOnCreate: boolean }>;
 
 /**
  * runtime state that can be read by internal library code, but does not effect
@@ -61,7 +44,7 @@ export class Runtime implements Readonly<IRuntime> {
         const stdout = setup.stdout ?? proc.stdout;
         const stdin = setup.stdin ?? proc.stdin;
         this.state = {
-            process: process,
+            process: proc,
             stdout: stdout,
             stdin: stdin,
             debounceMs: setup.debounceMs ?? 16,

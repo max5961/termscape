@@ -1,8 +1,8 @@
 import { setKittyProtocol, setMouse } from "term-keymap";
 import { RuntimeEffect, type RuntimeOperations } from "./RuntimeEffect.js";
-import type { IRuntime } from "./Runtime.js";
 import type { CoreRootElement } from "../CoreRootElement.js";
 import type { _Pick } from "../../util.js";
+import type { IRuntime } from "../../Types.js";
 
 type Effect = _Pick<IRuntime, "kittyKeyboard" | "mouse" | "mouseMode">;
 

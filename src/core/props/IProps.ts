@@ -1,5 +1,5 @@
 import type { Title } from "../../Types.js";
-import type { RuntimeSetup } from "../runtime/Runtime.js";
+import type { RuntimeSetup } from "../../Types.js";
 
 export interface ICoreProps {
     id?: string;

@@ -2,8 +2,8 @@ import type { Ansi } from "./core/Ansi.js";
 import type { Canvas } from "./core/canvas/Canvas.js";
 import type { Grid } from "./core/canvas/types.js";
 import type { CoreElement } from "./core/CoreElement.js";
-import type { RuntimeSetup } from "./core/runtime/Runtime.js";
 import type { DomElement } from "./dom/DomElement.js";
+import type { AfterConfig } from "./test-utils/After.js";
 
 export type { Node as YogaNode, Edge } from "yoga-wasm-web/auto";
 export type Point = { x: number; y: number };
@@ -14,8 +14,8 @@ export interface ProcessLike {
     stdin: StdinLike;
     env?: Record<string, string | undefined>;
     nextTick(cb: () => unknown, ...args: any[]): void;
-    on(e: "exit" | "SIGINT", cb: () => unknown): void;
-    off(e: "exit" | "SIGINT", cb: () => unknown): void;
+    on(e: "exit" | "beforeExit" | "SIGINT", cb: () => unknown): void;
+    off(e: "exit" | "beforeExit" | "SIGINT", cb: () => unknown): void;
     exit(code?: number | string | null | undefined): never;
 }
 export interface StdoutLike {
@@ -74,7 +74,23 @@ export type ThisifyFirstParam<T> = T extends (first: infer F, ...args: infer A) 
     ? (this: F, ...args: A) => R
     : never;
 
+export interface IRuntime {
+    readonly process: ProcessLike;
+    readonly stdout: StdoutLike;
+    readonly stdin: StdinLike;
+    altScreen: boolean;
+    mouse: boolean;
+    mouseMode: 0 | 3;
+    kittyKeyboard: boolean;
+    debounceMs: number;
+    writeMode: WriteMode;
+    exitOnCtrlC: boolean;
+    exitForcesEndProc: boolean;
+    ambiWidth: 1 | 2;
+}
+
+export type RuntimeSetup = Partial<IRuntime & { startOnCreate: boolean }>;
 export type TestRuntimeSetup = RuntimeSetup & {
-    rows: number;
-    columns: number;
+    initStdoutDim?: { rows: number; columns: number };
+    after?: AfterConfig;
 };

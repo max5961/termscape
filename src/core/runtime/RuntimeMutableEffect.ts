@@ -1,8 +1,8 @@
+import type { IRuntime } from "../../Types.js";
 import type { _Pick } from "../../util.js";
 import { Ansi } from "../Ansi.js";
 import type { CoreRootElement } from "../CoreRootElement.js";
 import { StateChange } from "../renderer/RenderStateChange.js";
-import type { IRuntime } from "./Runtime.js";
 import { RuntimeEffect, type RuntimeOperations } from "./RuntimeEffect.js";
 
 type Effect = _Pick<IRuntime, "altScreen">;

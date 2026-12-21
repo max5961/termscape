@@ -16,10 +16,13 @@ import type { DomElement } from "./DomElement.js";
 export interface ConfigureElement<
     S extends keyof IStyle = keyof IStyle,
     P extends keyof IProps = keyof IProps,
+    E extends DomElement = DomElement<S, P>,
 > {
     children?: DomElement[] | (() => DomElement[]);
     style?: Style<S>;
     props?: Props<P>;
+    setup?: (self: E) => unknown;
+    parent?: DomElement;
 }
 
 export type ShellSpec = {

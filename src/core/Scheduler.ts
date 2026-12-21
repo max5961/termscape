@@ -34,8 +34,8 @@ export class Scheduler {
         this.nextTick();
     }
 
-    public pushTask(task: TaskOp[]) {
-        const taskId = this.taskQ.pushTask(task);
+    public createTask(task: TaskOp[]) {
+        const taskId = this.taskQ.createTask(task);
         if (this.phase === Phase.Idle) {
             this.nextTick(true);
         }

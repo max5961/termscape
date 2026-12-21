@@ -15,7 +15,7 @@ export class RuntimeLifecycle {
         this.root.runtime.stdout.on("resize", this.root.handleResize);
         this.root.runtime.stdout.setMaxListeners(Infinity);
 
-        this.root.runtime.process.on("exit", this.root.exit);
+        this.root.runtime.process.on("beforeExit", this.root.exit);
         this.root.runtime.process.on("SIGINT", this.root.exit);
 
         this.capture.start();
@@ -27,7 +27,7 @@ export class RuntimeLifecycle {
     public end() {
         this.root.runtime.stdout.off("resize", this.root.handleResize);
         this.root.runtime.stdout.setMaxListeners(10);
-        this.root.runtime.process.off("exit", this.root.exit);
+        this.root.runtime.process.off("beforeExit", this.root.exit);
         this.root.runtime.process.off("SIGINT", this.root.exit);
         this.capture.off("output", this.root.handleCapturedOutput);
         this.capture.stop();

@@ -1,4 +1,4 @@
-import type { StdoutLike } from "../Types.js";
+import type { StdoutLike, TestRuntimeSetup } from "../Types.js";
 
 export class MockStdout implements StdoutLike {
     private _rows: number;
@@ -12,14 +12,14 @@ export class MockStdout implements StdoutLike {
     public get columns() {
         return this._columns;
     }
-    public set coluns(_n: number) {
+    public set columns(_n: number) {
         // noop
     }
     private resizeListeners = new Set<() => unknown>();
 
-    constructor({ rows, columns }: { rows: number; columns: number }) {
-        this._rows = rows;
-        this._columns = columns;
+    constructor(initStdoutDim: TestRuntimeSetup["initStdoutDim"]) {
+        this._rows = initStdoutDim?.rows ?? 24;
+        this._columns = initStdoutDim?.columns ?? 80;
     }
 
     public emitResizeEvent(
