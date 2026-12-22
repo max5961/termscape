@@ -34,6 +34,7 @@ export class Runtime implements Readonly<IRuntime> {
     private readonly stdinEffect: RuntimeStdinEffect;
     private readonly lifecycle: RuntimeLifecycle;
     public readonly stdinProcessor: StdinProcessor;
+    private readonly exitResolvers: (() => void)[];
 
     constructor(root: CoreRootElement, setup: RuntimeSetup) {
         this.root = root;
@@ -58,6 +59,7 @@ export class Runtime implements Readonly<IRuntime> {
         this.stdinEffect = new RuntimeStdinEffect(this.root, setup);
         this.lifecycle = new RuntimeLifecycle(this.root);
         this.stdinProcessor = new StdinProcessor(this.root);
+        this.exitResolvers = [];
     }
 
     public get isActive() {
@@ -94,6 +96,9 @@ export class Runtime implements Readonly<IRuntime> {
         }
 
         this.root.events.dispatch("end-runtime");
+
+        this.exitResolvers.forEach((res) => res());
+        this.exitResolvers.length = 0;
     }
 
     public requestStdinStream() {
@@ -106,6 +111,12 @@ export class Runtime implements Readonly<IRuntime> {
     private startStdin() {
         this.stdinProcessor.start();
         this.stdinEffect.start();
+    }
+
+    public createExitPromise() {
+        return new Promise<void>((res) => {
+            this.exitResolvers.push(res);
+        });
     }
 
     public createController(): IRuntime {

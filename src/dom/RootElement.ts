@@ -37,6 +37,10 @@ export class RootElement
         return this._core.runtime.endRuntime();
     }
 
+    public get exited() {
+        return this._core.runtime.createExitPromise();
+    }
+
     public createTask(task: TaskOp[]) {
         return this._core.scheduler.createTask(task);
     }
