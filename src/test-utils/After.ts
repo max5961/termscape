@@ -40,6 +40,10 @@ export class After {
     private static FrameSeparator = "\n" + "[FRAME_SEPARATOR]--".padStart(80, "-") + "\n";
 
     public async run() {
+        if (process.env.SNAPSHOT_TESTING) {
+            return this.writeFile();
+        }
+
         await this.handleReplay();
         this.port();
     }
@@ -155,14 +159,22 @@ export class After {
         return { category, name };
     }
 
-    private writeFile(extension: "actual" | "expected") {
+    private getFileName() {
+        const id = this.createTestID();
+        return `${id.category}.${id.name}`;
+    }
+
+    private writeFile() {
+        const extension = process.env.SNAPSHOT_TESTING ? "actual" : "expected";
+
         const contents = this.frames.join(After.FrameSeparator);
         const snapshots = path.join(process.cwd(), "snapshots");
-        const id = this.createTestID();
-        const fname = `${id.category}.${id.name}.${extension}`;
+        const fname = `${this.getFileName()}.${extension}`;
         const fpath = path.join(snapshots, fname);
 
-        process.stdout.write(`\nwriting frames:\n  ${fpath}\n`);
+        if (!process.env.SNAPSHOT_TESTING) {
+            process.stdout.write(`\nwriting frames:\n  ${fpath}\n`);
+        }
 
         fs.mkdirSync(snapshots, { recursive: true });
         fs.writeFileSync(fpath, contents, "utf8");
@@ -170,6 +182,21 @@ export class After {
 
     private port() {
         if (!this.config.port) return;
-        this.writeFile("expected");
+        this.writeFile();
+        this.copyCase();
+    }
+
+    private copyCase() {
+        const file = path.join(process.cwd(), "dev/snapshots/snapshot.ts");
+        const dest = path.join(process.cwd(), "snapshots/cases");
+
+        fs.mkdirSync(dest, { recursive: true });
+        const contents = fs.readFileSync(file, "utf8");
+
+        fs.writeFileSync(
+            path.join(process.cwd(), "snapshots/cases", this.getFileName() + ".ts"),
+            contents,
+            "utf8",
+        );
     }
 }

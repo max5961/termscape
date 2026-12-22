@@ -17,7 +17,7 @@ tsconfig=\
 
 index=\
 '''
-import { snapshot } from "./snapshot.js";
+import snapshot from "./snapshots/snapshot.js";
 import { scratchpad } from  "./scratchpad.js"
 
 const run = {
@@ -30,12 +30,12 @@ run.scratchpad();
 
 snapshot=\
 '''
-import termscape from "../src/index.js";
+import termscape from "../../src/index.js";
 
 /**
- * Example snapshot test
+ * Example snapshot case
  * */
-export function snapshot() {
+export default function snapshot() {
     const root = termscape.create.testRoot({
         after: {
             category: "foo.bar",
@@ -117,6 +117,11 @@ export function scratchpad() {
 }
 '''
 
+readme=\
+'''
+"tldr..."
+'''
+
 
 write_file() {
     [[ -f "${file}" ]] && rm "${file}"
@@ -162,7 +167,7 @@ main() {
 
     # write snapshot.ts
     contents="${snapshot}"
-    file="dev/snapshot.ts"
+    file="dev/snapshots/snapshot.ts"
     write_file
 
     # write scratchpad.ts
