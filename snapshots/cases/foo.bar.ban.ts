@@ -7,17 +7,17 @@ export default function snapshot() {
     const root = termscape.create.testRoot({
         after: {
             category: "foo.bar",
-            name: "baz",
+            name: "ban",
             port: true,
             replay: {
-                type: "none",
+                type: "interactive",
                 nextKey: "j",
                 prevKey: "k",
                 quitKey: "p",
             },
         },
     });
-    const box = termscape.create.box({
+    termscape.create.box({
         parent: root,
         style: {
             backgroundColor: "red",
@@ -36,11 +36,5 @@ export default function snapshot() {
         },
     });
 
-    root.record
-        .stdin("a")
-        .stdin("a")
-        .run(() => ((box.style.width as number) += 5))
-        .run(() => ((box.style.width as number) += 5))
-        .run(() => ((box.style.width as number) -= 5))
-        .end();
+    root.record.stdin("a").stdin("a").end();
 }

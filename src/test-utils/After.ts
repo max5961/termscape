@@ -168,7 +168,7 @@ export class After {
         const extension = process.env.SNAPSHOT_TESTING ? "actual" : "expected";
 
         const contents = this.frames.join(After.FrameSeparator);
-        const snapshots = path.join(process.cwd(), "snapshots");
+        const snapshots = path.join(process.cwd(), "snapshots/frames");
         const fname = `${this.getFileName()}.${extension}`;
         const fpath = path.join(snapshots, fname);
 
