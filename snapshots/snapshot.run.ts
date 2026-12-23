@@ -1,0 +1,26 @@
+import { Snapshot } from "../src/testing/index.js";
+
+Snapshot.run({
+    path: {
+        src: {
+            root: "snapshots",
+            creator: "snapshots/create/snapshot.create.ts",
+        },
+        build: {
+            root: "snapshots/.build/snapshots",
+            creator: "snapshots/.build/snapshots/create/snapshot.create.js",
+        },
+    },
+    extension: ".ts",
+    replay: {
+        type: "interactive",
+        nextKey: "j",
+        prevKey: "k",
+        quitKey: "p",
+        interactiveClearBetweenFrames: true,
+    },
+}).then(async (runner) => {
+    if (!runner.command) {
+        // await runner.inspect("foo.bar.baz", ".actual");
+    }
+});
