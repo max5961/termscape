@@ -3,27 +3,18 @@ import { DomElement } from "./DomElement.js";
 import { Specs } from "./specs/Specs.js";
 import type { TaskOp } from "../core/TaskQueue.js";
 import type { IRuntime, RuntimeSetup } from "../Types.js";
-import type { CoreTestRootElement } from "../test-utils/CoreTestRoot.js";
+import type { CoreTestRootElement } from "../testing/TestRoot.js";
 
 interface IRootElement {
     readonly runtime: IRuntime;
 }
 
-export class RootElement
+export abstract class AbstractRootElement
     extends DomElement<Specs.Root.Style, Specs.Root.Props>
     implements IRootElement
 {
-    protected override readonly _core: CoreRootElement;
-    private readonly _runtimeController: IRuntime;
-
-    constructor(
-        setup: RuntimeSetup,
-        Core: typeof CoreRootElement | typeof CoreTestRootElement = CoreRootElement,
-    ) {
-        super();
-        this._core = new Core(this, Specs.Root, setup);
-        this._runtimeController = this._core.runtime.createController();
-    }
+    protected abstract override readonly _core: CoreRootElement | CoreTestRootElement;
+    protected abstract readonly _runtimeController: IRuntime;
 
     public get runtime() {
         return this._runtimeController;
@@ -47,5 +38,16 @@ export class RootElement
 
     public cancelTask(taskId: number) {
         return this._core.scheduler.cancelTask(taskId);
+    }
+}
+
+export class RootElement extends AbstractRootElement {
+    protected override readonly _core: CoreRootElement;
+    protected override readonly _runtimeController: IRuntime;
+
+    constructor(setup: RuntimeSetup) {
+        super();
+        this._core = new CoreRootElement(this, Specs.Root, setup);
+        this._runtimeController = this._core.runtime.createController();
     }
 }

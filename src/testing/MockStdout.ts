@@ -1,4 +1,5 @@
-import type { StdoutLike, TestRuntimeSetup } from "../Types.js";
+import type { StdoutLike } from "../Types.js";
+import type { TestSetup } from "./types.js";
 
 export class MockStdout implements StdoutLike {
     private _rows: number;
@@ -17,7 +18,7 @@ export class MockStdout implements StdoutLike {
     }
     private resizeListeners = new Set<() => unknown>();
 
-    constructor(initStdoutDim: TestRuntimeSetup["initStdoutDim"]) {
+    constructor(initStdoutDim: TestSetup["initStdoutDim"]) {
         this._rows = initStdoutDim?.rows ?? 24;
         this._columns = initStdoutDim?.columns ?? 80;
     }

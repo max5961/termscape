@@ -3,7 +3,6 @@ import type { Canvas } from "./core/canvas/Canvas.js";
 import type { Grid } from "./core/canvas/types.js";
 import type { CoreElement } from "./core/CoreElement.js";
 import type { DomElement } from "./dom/DomElement.js";
-import type { AfterConfig } from "./test-utils/After.js";
 
 export type { Node as YogaNode, Edge } from "yoga-wasm-web/auto";
 export type Point = { x: number; y: number };
@@ -90,7 +89,3 @@ export interface IRuntime {
 }
 
 export type RuntimeSetup = Partial<IRuntime & { startOnCreate: boolean }>;
-export type TestRuntimeSetup = RuntimeSetup & {
-    initStdoutDim?: { rows: number; columns: number };
-    after?: AfterConfig;
-};
