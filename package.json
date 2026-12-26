@@ -17,7 +17,8 @@
         "snapshot:create": "tsc -p ./snapshots && node ./snapshots/.build/snapshots/snapshot.run.js --create",
         "snapshot:test": "tsc-watch -p ./snapshots --onSuccess 'node ./snapshots/.build/snapshots/snapshot.run.js --test'",
         "snapshot:refresh": "tsc -p ./snapshots && node ./snapshots/.build/snapshots/snapshot.run.js --refresh",
-        "snapshot:sync": "tsc -p ./snapshots && node ./snapshots/.build/snapshots/snapshot.run.js --sync"
+        "snapshot:sync": "tsc -p ./snapshots && node ./snapshots/.build/snapshots/snapshot.run.js --sync",
+        "snapshot:inspect": "tsc -p ./snapshots && node ./snapshots/.build/snapshots/snapshot.run.js"
     },
     "type": "module",
     "keywords": [

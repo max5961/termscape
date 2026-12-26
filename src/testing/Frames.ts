@@ -56,7 +56,12 @@ export class Frames {
     }
 
     private replayStatic() {
-        this.frames.forEach((_, i) => this.printFrame(i));
+        this.frames.forEach((_, i) => {
+            this.printFrame(i);
+            if (i === this.frames.length - 1) {
+                process.stdout.write("\n");
+            }
+        });
     }
 
     private async replayInteractive() {
@@ -110,10 +115,6 @@ export class Frames {
         let output = `${line}Frame ${idx + 1} / ${this.frames.length}  │  `;
         output += `${this.fileStem}`;
         output += `${line}${this.frames[idx]}`;
-
-        if (idx === this.frames.length - 1) {
-            output += "\n";
-        }
 
         process.stdout.write(output);
     }

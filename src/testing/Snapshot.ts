@@ -211,9 +211,35 @@ export namespace Snapshot {
                 });
         }
 
-        public async inspect(fileStem: string, ext: Snapshot.FrameExtension) {
+        public async inspect<T extends string = string>(
+            fileStem: T,
+            ext: Snapshot.FrameExtension,
+        ) {
             const frames = Frames.fromFile(ext, this.config, fileStem);
+            frames.writeToFile(".actual");
             await frames.replay({ override: true });
+        }
+
+        public generateCaseNameDeclaration() {
+            const frames = fs.readdirSync(this.config.path.src.frames);
+            // prettier-ignore
+            let contents = 
+                "// prettier-ignore\n" + 
+                "export type CaseNames = \n"
+
+            const set = new Set<string>(
+                frames.map((f) => {
+                    f = stripEnd(f, FrameExtension.Actual);
+                    f = stripEnd(f, FrameExtension.Expected);
+                    return f;
+                }),
+            );
+            [...set.values()].forEach((f, i) => {
+                contents += `    "${f}"${i === set.size - 1 ? ";" : " |"}\n`;
+            });
+
+            const fpath = path.join(this.config.path.src.root, "case-names.d.ts");
+            fs.writeFileSync(fpath, contents, "utf-8");
         }
 
         private async runCase(fpath: string, opts?: RunCaseOpts) {

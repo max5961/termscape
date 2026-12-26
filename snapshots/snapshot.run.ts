@@ -1,4 +1,5 @@
 import { Snapshot } from "../src/testing/index.js";
+import type { CaseNames } from "./case-names.js";
 
 Snapshot.run({
     path: {
@@ -20,7 +21,9 @@ Snapshot.run({
         interactiveClearBetweenFrames: true,
     },
 }).then(async (runner) => {
+    runner.generateCaseNameDeclaration();
+
     if (!runner.command) {
-        // await runner.inspect("foo.bar.baz", ".actual");
+        await runner.inspect<CaseNames>("boxes.borders.colors", ".actual");
     }
 });
