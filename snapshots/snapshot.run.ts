@@ -21,7 +21,7 @@ Snapshot.run({
         interactiveClearBetweenFrames: true,
     },
 }).then(async (runner) => {
-    runner.generateCaseNameDeclaration();
+    runner.generateCaseNameDeclarationFile();
 
     if (!runner.command) {
         await runner.inspect<CaseNames>("boxes.borders.colors", ".actual");

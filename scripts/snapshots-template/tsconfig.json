@@ -1,0 +1,9 @@
+{
+    "extends": "../tsconfig.json",
+    "compilerOptions": {
+        "rootDir": "../",
+        "outDir": "../snapshots/.build",
+        "stripInternal": false
+    },
+    "include": ["../snapshots/**/*.ts", "../snapshots/cases/*.ts", "../src/*.ts"]
+}

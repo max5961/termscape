@@ -220,7 +220,7 @@ export namespace Snapshot {
             await frames.replay({ override: true });
         }
 
-        public generateCaseNameDeclaration() {
+        public generateCaseNameDeclarationFile() {
             const frames = fs.readdirSync(this.config.path.src.frames);
             // prettier-ignore
             let contents = 

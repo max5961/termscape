@@ -1,8 +1,10 @@
 node_modules/
 *.log
-.build/
-dist/
-dev/
-.ignore
 *.actual
+snapshots/create/*
+snapshots/snapshot.run.ts
+dev/
+dist/
+.build/
+.ignore
 .clinic/
