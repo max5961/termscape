@@ -3,6 +3,7 @@ node_modules/
 *.actual
 snapshots/create/*
 snapshots/snapshot.run.ts
+snapshots/.archive/
 dev/
 dist/
 .build/
