@@ -24,6 +24,9 @@ Snapshot.run({
     runner.generateCaseNameDeclarationFile();
 
     if (!runner.command) {
-        await runner.inspect<CaseNames>("boxes.borders.colors", ".actual");
+        await runner.inspect<CaseNames>(
+            "flex-style.flex-direction.column-reverse",
+            ".actual",
+        );
     }
 });

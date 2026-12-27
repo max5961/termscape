@@ -1,42 +1,33 @@
 import termscape from "../../src/index.js";
 import { Snapshot } from "../../src/testing/index.js";
 
-/**
- * This is a yoga bug.
- *
- * minWidth as a percent is not being calculated as a percentage of its parent
- * dimension and is instead a percentage of stdout width.  When flexDirection
- * is unset or set to column, the bug disappears.  Assuming this also occurs with
- * flexDirection column and minHeight.
- *
- * NOTE: in termscape setting flexDirection to undefined falls back to the default
- * of row, so you can't 'unset' flexDirection like you can in Yoga
- * */
-export default Snapshot.skip.create(
+export default Snapshot.create(
     {
-        category: "dimension style",
-        test: "min height and min width as percentage values",
+        category: "position",
+        test: "absolute",
     },
     (root) => {
-        const box = termscape.create.box({
+        termscape.create.box({
             parent: root,
             style: {
                 borderStyle: "round",
-                height: 10,
-                width: 20,
+                height: 20,
+                width: 42,
+                flexDirection: "row",
             },
+            children: ["red", "green", "blue"].map((color) => {
+                return termscape.create.box({
+                    style: {
+                        borderStyle: "round",
+                        backgroundColor: color === "blue" ? undefined : color,
+                        height: 5,
+                        width: 10,
+                        position: color === "blue" ? "absolute" : undefined,
+                        marginTop: color === "blue" ? 2 : 0,
+                        marginLeft: color === "blue" ? 4 : 0,
+                    },
+                });
+            }),
         });
-
-        const child = termscape.create.box({
-            style: {
-                borderStyle: "round",
-                minHeight: "75",
-                minWidth: "75",
-                height: 5,
-                width: 10,
-            },
-        });
-
-        box.appendChild(child);
     },
 );

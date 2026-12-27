@@ -1,7 +1,7 @@
 import type { DrawFn } from "../../Types.js";
 
 export const background: DrawFn = (core, canvas, isLowestLayer) => {
-    if (!isLowestLayer) {
+    if (!isLowestLayer || core.shadow.position === "absolute") {
         clearBackground(core, canvas);
     } else if (!core.shadow.backgroundColor && !core.shadow.backgroundStyle) {
         return;

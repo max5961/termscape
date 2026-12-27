@@ -91,7 +91,7 @@ export namespace Snapshot {
                 const fileStem = getFileStem(setup.category, setup.test);
                 const frames = new Frames(config, fileStem);
 
-                if (opts?.getFileStemOnly || skip) {
+                if (opts?.getFileStemOnly) {
                     return { fileStem, frames, skipped: skip };
                 }
 
@@ -130,6 +130,7 @@ export namespace Snapshot {
             const yes = await confirmMessage(`Port test case "${fileStem}"?`);
             if (!yes) return;
 
+            frames.writeToFile(".expected");
             const contents = fs.readFileSync(this.config.path.src.creator, "utf-8");
             fs.writeFileSync(
                 path.join(this.config.path.src.cases, fileStem + this.config.extension),

@@ -6,4 +6,31 @@ export type CaseNames =
     "dimension-style.height-and-width-as-percentage-values" |
     "dimension-style.min-height-and-min-width-as-percentage-values" |
     "dimension-style.min-height" |
-    "dimension-style.min-width";
+    "dimension-style.min-width" |
+    "display.none" |
+    "flex-style.align-items.center" |
+    "flex-style.align-items.flex-end" |
+    "flex-style.align-items.flex-start" |
+    "flex-style.align-items.stretch" |
+    "flex-style.align-self.center" |
+    "flex-style.align-self.flex-end" |
+    "flex-style.align-self.flex-start" |
+    "flex-style.flex-basis-number-value" |
+    "flex-style.flex-basis-percentage-value" |
+    "flex-style.flex-direction.column-reverse" |
+    "flex-style.flex-direction.column" |
+    "flex-style.flex-direction.row-reverse" |
+    "flex-style.flex-direction.row" |
+    "flex-style.flex-grow" |
+    "flex-style.flex-shrink-of-0" |
+    "flex-style.flex-shrink" |
+    "flex-style.flex-wrap.nowrap" |
+    "flex-style.flex-wrap.wrap-reverse" |
+    "flex-style.flex-wrap.wrap" |
+    "flex-style.justify-content.center" |
+    "flex-style.justify-content.flex-end" |
+    "flex-style.justify-content.flex-start" |
+    "flex-style.justify-content.space-around" |
+    "flex-style.justify-content.space-between" |
+    "flex-style.justify-content.space-evenly" |
+    "position.absolute";
