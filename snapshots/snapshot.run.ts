@@ -14,7 +14,7 @@ Snapshot.run({
     },
     extension: ".ts",
     replay: {
-        type: "interactive",
+        type: "static",
         nextKey: "j",
         prevKey: "k",
         quitKey: "p",
