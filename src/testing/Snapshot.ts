@@ -82,25 +82,30 @@ export namespace Snapshot {
         return runner;
     }
 
-    export function create(setup: TestSetup, cb: (root: TestRootElement) => unknown) {
-        return async function (config: Config, opts?: RunCaseOpts) {
-            setup.category = setup.category.trim();
-            setup.test = setup.test.trim();
+    function createCreate(skip: boolean) {
+        return function create(setup: TestSetup, cb: (root: TestRootElement) => unknown) {
+            return async function (config: Config, opts?: RunCaseOpts) {
+                setup.category = setup.category.trim();
+                setup.test = setup.test.trim();
 
-            const fileStem = getFileStem(setup.category, setup.test);
-            const frames = new Frames(config, fileStem);
+                const fileStem = getFileStem(setup.category, setup.test);
+                const frames = new Frames(config, fileStem);
 
-            if (opts?.getFileStemOnly) {
-                return { fileStem, frames };
-            }
+                if (opts?.getFileStemOnly || skip) {
+                    return { fileStem, frames, skipped: skip };
+                }
 
-            const root = new TestRootElement(setup, frames);
-            cb(root);
-            await root.exited;
+                const root = new TestRootElement(setup, frames);
+                cb(root);
+                await root.exited;
 
-            return { frames, fileStem };
+                return { frames, fileStem, skipped: skip };
+            };
         };
     }
+
+    export const create = createCreate(false);
+    export const skip = { create: createCreate(true) } as const;
 
     function getFileStem(category: string, test: string) {
         const convert = (s: string) => s.split(" ").join("-").toLowerCase();
@@ -127,7 +132,7 @@ export namespace Snapshot {
 
             const contents = fs.readFileSync(this.config.path.src.creator, "utf-8");
             fs.writeFileSync(
-                path.join(this.config.path.build.cases, fileStem + this.config.extension),
+                path.join(this.config.path.src.cases, fileStem + this.config.extension),
                 contents,
                 "utf-8",
             );
@@ -306,13 +311,20 @@ export namespace Snapshot {
         }
 
         private async getTestResults(map: Record<string, string>) {
-            const results = [] as { stem: string; pass: boolean }[];
+            const results = [] as { stem: string; pass: boolean; skipped: boolean }[];
 
             for (const stem in map) {
                 const fpath = path.join(this.config.path.build.cases, stem + ".js");
-                const { frames } = await this.runCase(fpath);
-                frames.writeToFile(".actual");
-                results.push({ stem: map[stem], pass: this.compareFrames(stem) });
+                const { frames, skipped } = await this.runCase(fpath);
+
+                if (!skipped) {
+                    frames.writeToFile(".actual");
+                }
+                results.push({
+                    stem: map[stem],
+                    pass: !skipped && this.compareFrames(stem),
+                    skipped,
+                });
             }
 
             return results;
@@ -337,15 +349,25 @@ export namespace Snapshot {
             const count = {
                 pass: [] as string[],
                 fail: [] as string[],
+                skipped: [] as string[],
             };
 
             results.forEach((r) => {
+                if (r.skipped) {
+                    count.skipped.push(r.stem);
+                    console.log(
+                        `  ${Ansi.color.yellow}󰈑 ${Ansi.effects.strikethrough}${r.stem}${Ansi.reset + Ansi.color.yellow} [skipped]${Ansi.reset}`,
+                    );
+                    return;
+                }
+
                 if (r.pass) count.pass.push(r.stem);
                 else count.fail.push(r.stem);
 
                 // PRINT RESULTS OF EACH CASE IN RUNNING ORDER
                 const ansi = r.pass ? Ansi.color.green : Ansi.color.red;
                 const sym = r.pass ? "✔" : "✗";
+
                 console.log(`  ${ansi}${sym} ${r.stem}${Ansi.reset}`);
             });
 
@@ -356,6 +378,15 @@ export namespace Snapshot {
                 );
                 count.fail.forEach((file) =>
                     console.error(`    ${Ansi.color.red}• ${file}${Ansi.reset}`),
+                );
+            }
+
+            if (count.skipped.length) {
+                console.log(
+                    `\n  ${Ansi.color.yellow}Skipped [${count.skipped.length}]${Ansi.reset}`,
+                );
+                count.skipped.forEach((file) =>
+                    console.warn(`    ${Ansi.color.yellow}• ${file}${Ansi.reset}`),
                 );
             }
 
