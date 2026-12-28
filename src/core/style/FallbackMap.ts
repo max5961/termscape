@@ -1,103 +1,51 @@
+import { BiMap } from "../../util.js";
 import type { IMiddleStyle, INarrowStyle, IWideStyle } from "./IStyle.js";
 
-export const enum Fallback {
-    Wide = 3,
-    Middle = 2,
-}
-
-export const MiddleFallbackMap = {
+const __middleToWide = {
     marginX: "margin",
     marginY: "margin",
     paddingX: "padding",
     paddingY: "padding",
-} as const satisfies {
-    [_ in keyof Required<IMiddleStyle>]: keyof IWideStyle;
-};
+} as const satisfies { [_ in keyof IMiddleStyle]: keyof IWideStyle };
 
-export const NarrowFallbackMap = {
-    marginTop: {
-        [Fallback.Wide]: "margin",
-        [Fallback.Middle]: "marginY",
-    },
-    marginBottom: {
-        [Fallback.Wide]: "margin",
-        [Fallback.Middle]: "marginY",
-    },
-    marginLeft: {
-        [Fallback.Wide]: "margin",
-        [Fallback.Middle]: "marginX",
-    },
-    marginRight: {
-        [Fallback.Wide]: "margin",
-        [Fallback.Middle]: "marginX",
-    },
-    paddingTop: {
-        [Fallback.Wide]: "padding",
-        [Fallback.Middle]: "paddingY",
-    },
-    paddingBottom: {
-        [Fallback.Wide]: "padding",
-        [Fallback.Middle]: "paddingY",
-    },
-    paddingLeft: {
-        [Fallback.Wide]: "padding",
-        [Fallback.Middle]: "paddingX",
-    },
-    paddingRight: {
-        [Fallback.Wide]: "padding",
-        [Fallback.Middle]: "paddingX",
-    },
-    columnGap: {
-        [Fallback.Middle]: "gap",
-    },
-    rowGap: {
-        [Fallback.Middle]: "gap",
-    },
-    overflowX: {
-        [Fallback.Middle]: "overflow",
-    },
-    overflowY: {
-        [Fallback.Middle]: "overflow",
-    },
-    borderTop: {
-        [Fallback.Middle]: "borderStyle",
-    },
-    borderBottom: {
-        [Fallback.Middle]: "borderStyle",
-    },
-    borderLeft: {
-        [Fallback.Middle]: "borderStyle",
-    },
-    borderRight: {
-        [Fallback.Middle]: "borderStyle",
-    },
-    borderTopColor: {
-        [Fallback.Middle]: "borderColor",
-    },
-    borderBottomColor: {
-        [Fallback.Middle]: "borderColor",
-    },
-    borderLeftColor: {
-        [Fallback.Middle]: "borderColor",
-    },
-    borderRightColor: {
-        [Fallback.Middle]: "borderColor",
-    },
-    borderTopDimColor: {
-        [Fallback.Middle]: "borderDimColor",
-    },
-    borderBottomDimColor: {
-        [Fallback.Middle]: "borderDimColor",
-    },
-    borderLeftDimColor: {
-        [Fallback.Middle]: "borderDimColor",
-    },
-    borderRightDimColor: {
-        [Fallback.Middle]: "borderDimColor",
-    },
-} as const satisfies {
-    [_ in keyof Required<INarrowStyle>]: {
-        [Fallback.Wide]?: keyof IWideStyle;
-        [Fallback.Middle]: keyof IMiddleStyle | keyof IWideStyle;
-    };
-};
+const __narrowToWide = {
+    marginTop: "margin",
+    marginBottom: "margin",
+    marginLeft: "margin",
+    marginRight: "margin",
+    paddingTop: "padding",
+    paddingBottom: "padding",
+    paddingLeft: "padding",
+    paddingRight: "padding",
+    columnGap: "gap",
+    rowGap: "gap",
+    overflowX: "overflow",
+    overflowY: "overflow",
+    borderTop: "borderStyle",
+    borderBottom: "borderStyle",
+    borderLeft: "borderStyle",
+    borderRight: "borderStyle",
+    borderTopColor: "borderColor",
+    borderBottomColor: "borderColor",
+    borderLeftColor: "borderColor",
+    borderRightColor: "borderColor",
+    borderTopDimColor: "borderDimColor",
+    borderBottomDimColor: "borderDimColor",
+    borderLeftDimColor: "borderDimColor",
+    borderRightDimColor: "borderDimColor",
+} as const satisfies { [_ in keyof INarrowStyle]: keyof IWideStyle };
+
+const __narrowToMiddle = {
+    marginTop: "marginY",
+    marginBottom: "marginY",
+    marginLeft: "marginX",
+    marginRight: "marginX",
+    paddingTop: "paddingY",
+    paddingBottom: "paddingY",
+    paddingLeft: "paddingX",
+    paddingRight: "paddingX",
+} as const satisfies { [_ in keyof INarrowStyle]: keyof IMiddleStyle };
+
+export const middleToWide = new BiMap(__middleToWide);
+export const narrowToWide = new BiMap(__narrowToWide);
+export const narrowToMiddle = new BiMap(__narrowToMiddle);

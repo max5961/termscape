@@ -1,4 +1,4 @@
-import { NarrowFallbackMap, MiddleFallbackMap, Fallback } from "./FallbackMap.js";
+import { narrowToWide, narrowToMiddle, middleToWide } from "./FallbackMap.js";
 import type { ShadowStyle } from "./ShadowStyle.js";
 import type {
     IMiddleStyle,
