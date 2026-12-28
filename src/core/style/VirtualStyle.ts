@@ -463,6 +463,13 @@ export class VirtualStyle implements RequiredPartial<IStyle> {
         this.__setIndependent("alignSelf", v);
     }
 
+    get alignContent() {
+        return this.__values.alignContent;
+    }
+    set alignContent(v) {
+        this.__setIndependent("alignContent", v);
+    }
+
     get justifyContent() {
         return this.__values.justifyContent;
     }

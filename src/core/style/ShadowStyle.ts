@@ -4,6 +4,15 @@ import { StateChange } from "../renderer/RenderStateChange.js";
 import type { CoreElement } from "../CoreElement.js";
 import type { IShadowStyle } from "./IStyle.js";
 import type { RequiredPartial } from "./types.js";
+import {
+    YogaAlignContent,
+    YogaAlignItems,
+    YogaAlignSelf,
+    YogaFlexDirection,
+    YogaFlexWrap,
+    YogaJustifyContent,
+} from "./YogaStyleMap.js";
+import type { BiMapValue } from "../../util.js";
 
 export class ShadowStyle implements RequiredPartial<IShadowStyle> {
     private core: CoreElement;
@@ -303,30 +312,12 @@ export class ShadowStyle implements RequiredPartial<IShadowStyle> {
     }
     get computedFlexDirection() {
         const fd = this.yogaNode.getFlexDirection();
-        return fd === Yg.FLEX_DIRECTION_ROW
-            ? "row"
-            : fd === Yg.FLEX_DIRECTION_COLUMN
-              ? "column"
-              : fd === Yg.FLEX_DIRECTION_ROW_REVERSE
-                ? "row-reverse"
-                : fd === Yg.FLEX_DIRECTION_COLUMN_REVERSE
-                  ? "column-reverse"
-                  : undefined;
+        return YogaFlexDirection.inverse.get(fd);
     }
     set flexDirection(v) {
         if (this.values.flexDirection === v) return;
         this.values.flexDirection = v;
-
-        if (v === "row") {
-            this.yogaNode.setFlexDirection(Yg.FLEX_DIRECTION_ROW);
-        } else if (v === "row-reverse") {
-            this.yogaNode.setFlexDirection(Yg.FLEX_DIRECTION_ROW_REVERSE);
-        } else if (v === "column") {
-            this.yogaNode.setFlexDirection(Yg.FLEX_DIRECTION_COLUMN);
-        } else if (v === "column-reverse") {
-            this.yogaNode.setFlexDirection(Yg.FLEX_DIRECTION_COLUMN_REVERSE);
-        }
-
+        this.yogaNode.setFlexDirection(YogaFlexDirection.get(v));
         this.core.root.scheduleRender(StateChange.Layout);
     }
 
@@ -356,26 +347,12 @@ export class ShadowStyle implements RequiredPartial<IShadowStyle> {
     }
     get computedFlexWrap() {
         const fw = this.yogaNode.getFlexWrap();
-        return fw === Yg.WRAP_WRAP
-            ? "wrap"
-            : fw === Yg.WRAP_NO_WRAP
-              ? "nowrap"
-              : fw === Yg.WRAP_WRAP_REVERSE
-                ? "wrap-reverse"
-                : undefined;
+        return YogaFlexWrap.inverse.get(fw);
     }
     set flexWrap(v) {
         if (this.values.flexWrap === v) return;
         this.values.flexWrap = v;
-
-        if (v === "wrap") {
-            this.yogaNode.setFlexWrap(Yg.WRAP_WRAP);
-        } else if (v === "nowrap") {
-            this.yogaNode.setFlexWrap(Yg.WRAP_NO_WRAP);
-        } else if (v === "wrap-reverse") {
-            this.yogaNode.setFlexWrap(Yg.WRAP_WRAP_REVERSE);
-        }
-
+        this.yogaNode.setFlexWrap(YogaFlexWrap.get(v));
         this.core.root.scheduleRender(StateChange.Layout);
     }
 
@@ -383,33 +360,13 @@ export class ShadowStyle implements RequiredPartial<IShadowStyle> {
         return this.values.alignItems;
     }
     get computedAlignItems(): IShadowStyle["alignItems"] {
-        const v = this.yogaNode.getAlignItems();
-        if (v === Yg.ALIGN_STRETCH) {
-            return "stretch";
-        } else if (v === Yg.ALIGN_FLEX_START) {
-            return "flex-start";
-        } else if (v === Yg.ALIGN_CENTER) {
-            return "center";
-        } else if (v === Yg.ALIGN_FLEX_END) {
-            return "flex-end";
-        } else {
-            return undefined;
-        }
+        const v = this.yogaNode.getAlignItems() as BiMapValue<typeof YogaAlignItems>;
+        return YogaAlignItems.inverse.get(v);
     }
     set alignItems(v) {
         if (this.values.alignItems === v) return;
         this.values.alignItems = v;
-
-        if (v === "stretch" || !v) {
-            this.yogaNode.setAlignItems(Yg.ALIGN_STRETCH);
-        } else if (v === "flex-start") {
-            this.yogaNode.setAlignItems(Yg.ALIGN_FLEX_START);
-        } else if (v === "center") {
-            this.yogaNode.setAlignItems(Yg.ALIGN_CENTER);
-        } else if (v === "flex-end") {
-            this.yogaNode.setAlignItems(Yg.ALIGN_FLEX_END);
-        }
-
+        this.yogaNode.setAlignItems(YogaAlignItems.get(v));
         this.core.root.scheduleRender(StateChange.Layout);
     }
 
@@ -417,23 +374,27 @@ export class ShadowStyle implements RequiredPartial<IShadowStyle> {
         return this.values.alignSelf;
     }
     get computedAlignSelf() {
-        // todo
-        return this.yogaNode.getAlignSelf();
+        const v = this.yogaNode.getAlignSelf() as BiMapValue<typeof YogaAlignSelf>;
+        return YogaAlignSelf.inverse.get(v);
     }
     set alignSelf(v) {
         if (this.values.alignSelf === v) return;
         this.values.alignSelf = v;
+        this.yogaNode.setAlignSelf(YogaAlignSelf.get(v));
+        this.core.root.scheduleRender(StateChange.Layout);
+    }
 
-        if (!v) {
-            this.yogaNode.setAlignSelf(Yg.ALIGN_AUTO);
-        } else if (v === "flex-start") {
-            this.yogaNode.setAlignSelf(Yg.ALIGN_FLEX_START);
-        } else if (v === "flex-end") {
-            this.yogaNode.setAlignSelf(Yg.ALIGN_FLEX_END);
-        } else if (v === "center") {
-            this.yogaNode.setAlignSelf(Yg.ALIGN_CENTER);
-        }
-
+    get alignContent() {
+        return this.values.alignContent;
+    }
+    get computedAlignContent() {
+        const v = this.yogaNode.getAlignContent() as BiMapValue<typeof YogaAlignContent>;
+        return YogaAlignContent.inverse.get(v);
+    }
+    set alignContent(v) {
+        if (this.values.alignContent === v) return;
+        this.values.alignContent = v;
+        this.yogaNode.setAlignContent(YogaAlignContent.get(v));
         this.core.root.scheduleRender(StateChange.Layout);
     }
 
@@ -441,27 +402,13 @@ export class ShadowStyle implements RequiredPartial<IShadowStyle> {
         return this.values.justifyContent;
     }
     get computedJustifyContent() {
-        // todo
-        return this.yogaNode.getJustifyContent();
+        const v = this.yogaNode.getJustifyContent();
+        return YogaJustifyContent.inverse.get(v);
     }
     set justifyContent(v) {
         if (this.values.justifyContent === v) return;
         this.values.justifyContent = v;
-
-        if (v === "flex-start" || !v) {
-            this.yogaNode.setJustifyContent(Yg.JUSTIFY_FLEX_START);
-        } else if (v === "flex-end") {
-            this.yogaNode.setJustifyContent(Yg.JUSTIFY_FLEX_END);
-        } else if (v === "center") {
-            this.yogaNode.setJustifyContent(Yg.JUSTIFY_CENTER);
-        } else if (v === "space-between") {
-            this.yogaNode.setJustifyContent(Yg.JUSTIFY_SPACE_BETWEEN);
-        } else if (v === "space-around") {
-            this.yogaNode.setJustifyContent(Yg.JUSTIFY_SPACE_AROUND);
-        } else if (v === "space-evenly") {
-            this.yogaNode.setJustifyContent(Yg.JUSTIFY_SPACE_EVENLY);
-        }
-
+        this.yogaNode.setJustifyContent(YogaJustifyContent.get(v));
         this.core.root.scheduleRender(StateChange.Layout);
     }
 

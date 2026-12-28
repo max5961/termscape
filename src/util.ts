@@ -69,3 +69,39 @@ export const createLogger = (file: string) => {
     };
 };
 export const logger = createLogger("console.log");
+
+export class BiMap<
+    K extends PropertyKey,
+    V extends PropertyKey,
+    KD extends K,
+    VD extends V,
+> {
+    private readonly _forward = new Map<K, V>();
+    private readonly _inverse = new Map<V, K>();
+    private readonly _dft: readonly [KD, VD];
+
+    constructor(dft: [KD, VD], map: Readonly<Record<K, V>>) {
+        for (const key in map) {
+            this._forward.set(key, map[key]);
+            this._inverse.set(map[key], key);
+        }
+        this._dft = dft;
+    }
+
+    public get(key?: K): V {
+        if (key === undefined) return this._dft[1];
+        return this._forward.get(key) ?? this._dft[1];
+    }
+
+    public inverse = {
+        get: (key: V): K => {
+            if (key === undefined) return this._dft[0];
+            return this._inverse.get(key) ?? this._dft[0];
+        },
+    } as const;
+}
+
+export type BiMapKey<T> =
+    T extends BiMap<infer K, infer _V, infer _KD, infer _VD> ? K : never;
+export type BiMapValue<T> =
+    T extends BiMap<infer _K, infer V, infer _KD, infer _VD> ? V : never;

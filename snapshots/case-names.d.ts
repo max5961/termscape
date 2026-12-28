@@ -15,13 +15,22 @@ export type CaseNames =
     "dimension-style.min-height" |
     "dimension-style.min-width" |
     "display.none" |
+    "flex-style.align-content.center" |
+    "flex-style.align-content.flex-end" |
+    "flex-style.align-content.flex-start" |
+    "flex-style.align-content.space-around" |
+    "flex-style.align-content.space-between" |
+    "flex-style.align-items.baseline" |
     "flex-style.align-items.center" |
     "flex-style.align-items.flex-end" |
     "flex-style.align-items.flex-start" |
+    "flex-style.align-items.stretch-by-default-with-undefined-cross-sectional-dim" |
     "flex-style.align-items.stretch" |
+    "flex-style.align-self.baseline" |
     "flex-style.align-self.center" |
     "flex-style.align-self.flex-end" |
     "flex-style.align-self.flex-start" |
+    "flex-style.align-self.stretch" |
     "flex-style.flex-basis-number-value" |
     "flex-style.flex-basis-percentage-value" |
     "flex-style.flex-direction.column-reverse" |

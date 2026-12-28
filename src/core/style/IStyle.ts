@@ -1,6 +1,14 @@
 import type { BackgroundStyle, BorderMap } from "../Boxes.js";
 import type { Color } from "../../Types.js";
 import type { Shorthand, BorderStyle } from "./types.js";
+import type {
+    AlignContent,
+    AlignItems,
+    AlignSelf,
+    FlexDirection,
+    FlexWrap,
+    JustifyContent,
+} from "./YogaStyleMap.js";
 
 // -----------------------------------------------------------------------------
 // Wide
@@ -167,18 +175,13 @@ export interface IFlexStyle {
     display?: "flex" | "none";
     flexGrow?: number;
     flexShrink?: number;
-    flexDirection?: "row" | "column" | "row-reverse" | "column-reverse";
+    flexDirection?: FlexDirection;
     flexBasis?: number | string;
-    flexWrap?: "nowrap" | "wrap" | "wrap-reverse";
-    alignItems?: "flex-start" | "center" | "flex-end" | "stretch";
-    alignSelf?: "flex-start" | "center" | "flex-end";
-    justifyContent?:
-        | "flex-start"
-        | "flex-end"
-        | "space-between"
-        | "space-around"
-        | "space-evenly"
-        | "center";
+    flexWrap?: FlexWrap;
+    alignItems?: AlignItems;
+    alignSelf?: AlignSelf;
+    alignContent?: AlignContent;
+    justifyContent?: JustifyContent;
 }
 
 export interface IBackgroundStyle {
