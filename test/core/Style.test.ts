@@ -185,6 +185,36 @@ describe("VirtualStyle & ShadowStyle", () => {
             expect(core.virtual.marginRight).toBe(undefined);
             expect(core.shadow.marginRight).toBe(1);
         });
+
+        test("foo", () => {
+            core.virtual.gap = 2;
+            core.virtual.rowGap = 0;
+            core.virtual.columnGap = 0;
+            core.virtual.rowGap = 1;
+            core.virtual.columnGap = 1;
+            core.virtual.rowGap = undefined;
+            core.virtual.columnGap = undefined;
+            core.virtual.gap = undefined;
+
+            expect(core.virtual.gap).toBe(undefined);
+            expect(core.virtual.rowGap).toBe(undefined);
+            expect(core.virtual.columnGap).toBe(undefined);
+            expect(core.shadow.rowGap).toBe(undefined);
+            expect(core.shadow.columnGap).toBe(undefined);
+        });
+
+        test("bar", () => {
+            core.virtual.margin = 2;
+            core.virtual.marginTop = 0;
+            core.virtual.marginTop = 1;
+            core.virtual.marginTop = undefined;
+            core.virtual.marginTop = undefined;
+            core.virtual.margin = undefined;
+
+            expect(core.virtual.margin).toBe(undefined);
+            expect(core.virtual.marginTop).toBe(undefined);
+            expect(core.shadow.marginTop).toBe(undefined);
+        });
     });
 
     describe("Middle & Narrow", () => {

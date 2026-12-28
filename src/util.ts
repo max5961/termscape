@@ -70,31 +70,48 @@ export const createLogger = (file: string) => {
 };
 export const logger = createLogger("console.log");
 
-export class BiMap<
-    K extends PropertyKey,
-    V extends PropertyKey,
-    KD extends K,
-    VD extends V,
-> {
-    private readonly _forward = new Map<K, V>();
-    private readonly _inverse = new Map<V, K>();
-    private readonly _dft: readonly [KD, VD];
+export class BiMap<K extends PropertyKey, V extends PropertyKey> {
+    protected readonly _forward = new Map<K, V>();
+    protected readonly _inverse = new Map<V, K>();
 
-    constructor(dft: [KD, VD], map: Readonly<Record<K, V>>) {
+    constructor(map: Readonly<Record<K, V>>) {
         for (const key in map) {
             this._forward.set(key, map[key]);
             this._inverse.set(map[key], key);
         }
-        this._dft = dft;
     }
 
-    public get(key?: K): V {
-        if (key === undefined) return this._dft[1];
-        return this._forward.get(key) ?? this._dft[1];
+    public get(key: K): V {
+        return this._forward.get(key)!;
     }
 
     public inverse = {
         get: (key: V): K => {
+            return this._inverse.get(key)!;
+        },
+    } as const;
+}
+
+export class BiMapWithDefaults<
+    K extends PropertyKey,
+    V extends PropertyKey,
+    KD extends K,
+    VD extends V,
+> extends BiMap<K, V> {
+    private readonly _dft: readonly [KD, VD];
+
+    constructor(dft: [KD, VD], map: Readonly<Record<K, V>>) {
+        super(map);
+        this._dft = dft;
+    }
+
+    public override get(key?: K): V {
+        if (key === undefined) return this._dft[1];
+        return this._forward.get(key) ?? this._dft[1];
+    }
+
+    public override inverse = {
+        get: (key?: V): K => {
             if (key === undefined) return this._dft[0];
             return this._inverse.get(key) ?? this._dft[0];
         },
@@ -102,6 +119,15 @@ export class BiMap<
 }
 
 export type BiMapKey<T> =
-    T extends BiMap<infer K, infer _V, infer _KD, infer _VD> ? K : never;
+    T extends BiMap<infer K, infer _V>
+        ? K
+        : T extends BiMapWithDefaults<infer K, infer _V, infer _KD, infer _VD>
+          ? K
+          : never;
+
 export type BiMapValue<T> =
-    T extends BiMap<infer _K, infer V, infer _KD, infer _VD> ? V : never;
+    T extends BiMap<infer _K, infer V>
+        ? V
+        : T extends BiMapWithDefaults<infer _K, infer V, infer _KD, infer _VD>
+          ? V
+          : never;
