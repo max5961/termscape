@@ -19,7 +19,7 @@ export class MockStdout implements StdoutLike {
     private resizeListeners = new Set<() => unknown>();
 
     constructor(initStdoutDim: TestSetup["initStdoutDim"]) {
-        this._rows = initStdoutDim?.rows ?? 24;
+        this._rows = initStdoutDim?.rows ?? 50;
         this._columns = initStdoutDim?.columns ?? 80;
     }
 

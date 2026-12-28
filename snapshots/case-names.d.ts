@@ -49,5 +49,12 @@ export type CaseNames =
     "flex-style.justify-content.space-around" |
     "flex-style.justify-content.space-between" |
     "flex-style.justify-content.space-evenly" |
+    "margin.margin-bottom" |
+    "margin.margin-left" |
+    "margin.margin-right" |
+    "margin.margin-top" |
+    "margin.margin-x" |
+    "margin.margin-y" |
+    "margin.set-from-margin-style" |
     "position.absolute" |
     "z-index.z-index-properly-clears-background-when-stacked";
