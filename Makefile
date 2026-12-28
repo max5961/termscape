@@ -13,10 +13,10 @@ log:
 	touch $(LOG_FILE); tail --follow $(LOG_FILE)
 
 $(DEV_ENTRY): $(DEV_FILES)
-	tsc -p $(DEV)
+	npx tsc -p $(DEV)
 
 $(SNAPSHOTS_ENTRY): $(SNAPSHOT_FILES)
-	tsc -p $(SNAPSHOTS)
+	npx tsc -p $(SNAPSHOTS)
 
 dev: $(DEV_ENTRY)
 	node $(DEV_ENTRY)
