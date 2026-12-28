@@ -56,5 +56,12 @@ export type CaseNames =
     "margin.margin-x" |
     "margin.margin-y" |
     "margin.set-from-margin-style" |
+    "padding.padding-bottom" |
+    "padding.padding-left" |
+    "padding.padding-right" |
+    "padding.padding-set-from-padding-style" |
+    "padding.padding-top" |
+    "padding.padding-x" |
+    "padding.padding-y" |
     "position.absolute" |
     "z-index.z-index-properly-clears-background-when-stacked";

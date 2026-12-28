@@ -7,6 +7,7 @@ import type {
     IGapStyle,
     IMarginStyle,
     IOverflowStyle,
+    IPaddingStyle,
     IStyle,
     ITextStyle,
 } from "../core/style/IStyle.js";
@@ -37,6 +38,7 @@ export type Props<T extends keyof IProps> = Pick<IProps, T>;
 export namespace DomStyle {
     export type Box =
         | keyof IDimensionStyle
+        | keyof IPaddingStyle
         | keyof IMarginStyle
         | keyof IFlexStyle
         | keyof IGapStyle
