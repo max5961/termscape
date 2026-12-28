@@ -524,6 +524,13 @@ export class VirtualStyle implements RequiredPartial<IStyle> {
         this.__setIndependent("backgroundStyleColor", v);
     }
 
+    get clearBackground() {
+        return this.__values.clearBackground;
+    }
+    set clearBackground(v) {
+        this.__setIndependent("clearBackground", v);
+    }
+
     get overflow() {
         return this.__values.overflow;
     }

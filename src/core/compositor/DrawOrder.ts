@@ -26,9 +26,9 @@ export class DrawOrder {
             .sort((a, b) => a - b)
             .flatMap((layer, idx) => {
                 const isLowestLayer = idx === 0;
-                return this._layers
-                    .get(layer)!
-                    .map((core) => () => core.draw(core.canvas!, isLowestLayer));
+                return this._layers.get(layer)!.map((core) => () => {
+                    core.draw(core.canvas!, isLowestLayer);
+                });
             }));
     }
 }

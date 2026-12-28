@@ -496,7 +496,7 @@ export class ShadowStyle implements RequiredPartial<IShadowStyle> {
     }
 
     get zIndex() {
-        return this.values.zIndex ?? 0;
+        return Math.max(0, this.values.zIndex ?? 0);
     }
     set zIndex(v) {
         if (this.values.zIndex === v) return;
@@ -531,6 +531,15 @@ export class ShadowStyle implements RequiredPartial<IShadowStyle> {
     set backgroundStyleColor(v) {
         if (this.values.backgroundStyleColor === v) return;
         this.values.backgroundStyleColor = v;
+        this.core.root.scheduleRender(StateChange.Style);
+    }
+
+    get clearBackground() {
+        return this.values.clearBackground;
+    }
+    set clearBackground(v) {
+        if (this.values.clearBackground === v) return;
+        this.values.clearBackground = v;
         this.core.root.scheduleRender(StateChange.Style);
     }
 

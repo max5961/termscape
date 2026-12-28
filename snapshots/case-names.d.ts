@@ -1,5 +1,12 @@
 // prettier-ignore
 export type CaseNames = 
+    "background.backgroundstyle-obj-value-with-multiple-chars" |
+    "background.backgroundstyle" |
+    "background.backgroundstyle.backgroundstylecolor" |
+    "background.backgroundstyle.with-background-color-and-background-style-color" |
+    "background.clearbackground" |
+    "boxes.background-color" |
+    "boxes.background.absolutely-positioned-boxes-clear-background-to-allow-for-overlay" |
     "boxes.borders.borderstyle" |
     "boxes.borders.colors" |
     "dimension-style.height-10-width-20" |
@@ -33,4 +40,5 @@ export type CaseNames =
     "flex-style.justify-content.space-around" |
     "flex-style.justify-content.space-between" |
     "flex-style.justify-content.space-evenly" |
-    "position.absolute";
+    "position.absolute" |
+    "z-index.z-index-properly-clears-background-when-stacked";

@@ -1,21 +1,32 @@
 import type { DrawFn } from "../../Types.js";
+import { BackgroundCharacter } from "../Boxes.js";
 
 export const background: DrawFn = (core, canvas, isLowestLayer) => {
-    if (!isLowestLayer || core.shadow.position === "absolute") {
+    if (
+        !isLowestLayer ||
+        core.shadow.clearBackground ||
+        core.shadow.position === "absolute"
+    ) {
         clearBackground(core, canvas);
-    } else if (!core.shadow.backgroundColor && !core.shadow.backgroundStyle) {
+    }
+
+    if (!core.shadow.backgroundColor && !core.shadow.backgroundStyle) {
         return;
     }
 
     const pen = canvas.getPen();
     const height = canvas.ygHeight;
     const width = canvas.ygWidth;
+    const char = BackgroundCharacter(core.shadow.backgroundStyle);
 
-    pen.setStyle({ backgroundColor: core.shadow.backgroundColor });
+    pen.setStyle({
+        backgroundColor: core.shadow.backgroundColor,
+        color: core.shadow.backgroundStyleColor,
+    });
 
     for (let y = 0; y < height; ++y) {
         pen.moveTo(0, y);
-        pen.draw(" ", "r", width);
+        pen.draw(char, "r", width);
     }
 };
 

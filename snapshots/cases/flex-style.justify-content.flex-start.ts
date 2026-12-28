@@ -1,9 +1,6 @@
 import termscape from "../../src/index.js";
 import { Snapshot } from "../../src/testing/index.js";
 
-/**
- * NOTE: boxes default to a flexShrink of 1
- * */
 export default Snapshot.create(
     {
         category: "flex-style.justify-content",

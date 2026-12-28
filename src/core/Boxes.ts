@@ -1,3 +1,6 @@
+import type { _Exclude } from "../util.js";
+import type { IStyle } from "./style/IStyle.js";
+
 type Border = {
     top: string;
     topLeft: string;
@@ -125,8 +128,46 @@ export const getBorder = (key: keyof typeof Borders | BorderMap) => {
     return Borders[key];
 };
 
-export const BackgroundCharacters = {
+const BackgroundStyleMap = {
     default: " ",
-    dashed: "╱",
     dotted: ".",
+    dashed: "╱",
+    backDashed: "╲",
+    crossHatched: "╳",
+    cross: "┼",
+    crossBold: "╋",
+    crossDouble: "╬",
+    horizontal: "─",
+    horizontalBold: "━",
+    horizontalDouble: "═",
+    vertical: "│",
+    verticalBold: "┃",
+    verticalDouble: "║",
+    verticalDashed: "┆",
+    verticalDashedBold: "┇",
+    squares: "▫",
+    circles: "◦",
+    light: "░",
+    medium: "▒",
+    heavy: "▓",
+    solid: "█",
+} as const;
+
+// .run(() => (box.style.backgroundStyle = { char: "╬" }))
+// .run(() => (box.style.backgroundStyle = { char: "═" }))
+// .run(() => (box.style.backgroundStyle = { char: "║" }))
+// .run(() => (box.style.backgroundStyle = { char: "┆" }))
+// .run(() => (box.style.backgroundStyle = { char: "┇" }))
+// .run(() => (box.style.backgroundStyle = { char: "▪" }))
+// .run(() => (box.style.backgroundStyle = { char: "▫" }))
+// .run(() => (box.style.backgroundStyle = { char: "●" }))
+// .run(() => (box.style.backgroundStyle = { char: "◦" }));
+
+export type BackgroundStyle = _Exclude<keyof typeof BackgroundStyleMap, "default">;
+
+export const BackgroundCharacter = (s: IStyle["backgroundStyle"]) => {
+    if (typeof s === "string") {
+        return BackgroundStyleMap[s] ?? BackgroundStyleMap.default;
+    }
+    return (s?.char ?? " ")[0];
 };

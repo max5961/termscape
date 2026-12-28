@@ -1,4 +1,4 @@
-import type { BorderMap } from "../Boxes.js";
+import type { BackgroundStyle, BorderMap } from "../Boxes.js";
 import type { Color } from "../../Types.js";
 import type { Shorthand, BorderStyle } from "./types.js";
 
@@ -182,10 +182,15 @@ export interface IFlexStyle {
 }
 
 export interface IBackgroundStyle {
+    /**
+     * Specifies global stacking order relative to parent's zIndex value.
+     * Negative values are not supported and will be converted to `0`
+     * */
     zIndex?: number;
     backgroundColor?: Color;
-    backgroundStyle?: "dotted" | "dashed" | { char: string };
+    backgroundStyle?: BackgroundStyle | { char: string };
     backgroundStyleColor?: Color;
+    clearBackground?: boolean;
 }
 
 export interface IAnsiEffectStyle {
