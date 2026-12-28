@@ -89,13 +89,13 @@ export class Pen {
             this.pos.y = this.canvas.corner.y;
         } else if (corner === "tr") {
             this.pos.y = this.canvas.corner.y;
-            this.pos.x = this.canvas.corner.x + this.canvas.ygWidth;
+            this.pos.x = this.canvas.corner.x + this.canvas.ygWidth - 1;
         } else if (corner === "bl") {
             this.pos.x = this.canvas.corner.x;
-            this.pos.y = this.canvas.corner.y = this.canvas.ygHeight;
+            this.pos.y = this.canvas.corner.y + this.canvas.ygHeight - 1;
         } else if (corner === "br") {
-            this.pos.x = this.canvas.corner.x + this.canvas.ygWidth;
-            this.pos.y = this.canvas.corner.y + this.canvas.ygHeight;
+            this.pos.x = this.canvas.corner.x + this.canvas.ygWidth - 1;
+            this.pos.y = this.canvas.corner.y + this.canvas.ygHeight - 1;
         }
     };
 

@@ -7,8 +7,10 @@ export type CaseNames =
     "background.clearbackground" |
     "boxes.background-color" |
     "boxes.background.absolutely-positioned-boxes-clear-background-to-allow-for-overlay" |
+    "boxes.borders.border-top-bottom-left-right" |
     "boxes.borders.borderstyle" |
     "boxes.borders.colors" |
+    "boxes.borders.dim-color-top-bottom-left-right" |
     "dimension-style.height-10-width-20" |
     "dimension-style.height-and-width-as-percentage-values" |
     "dimension-style.min-height-and-min-width-as-percentage-values" |
