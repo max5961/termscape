@@ -1,21 +1,32 @@
 LOG_FILE := console.log
-DEV := ./dev/
-DEV_ENTRY := ./dev/.build/dev/main.js
-SNAPSHOTS := ./snapshots/
-SNAPSHOTS_ENTRY := ./snapshots/.build/snapshots/snapshot.run.js
+DIST := dist
 
-DEV_FILES := $(shell find src $(DEV) -name '*.build' -prune -o -type f -print)
-SNAPSHOT_FILES := $(shell find src $(SNAPSHOTS) -name '*.build' -prune -o -name '*.actual' -prune -o -type f -print)
+DEV := dev/
+DEV_BUILD := $(DEV).build/
+DEV_ENTRY := $(DEV_BUILD)$(DEV)main.js
 
-.PHONY: log dev
+SNAPSHOTS := snapshots/
+SNAPSHOTS_BUILD := $(SNAPSHOTS).build/
+SNAPSHOTS_ENTRY := $(SNAPSHOTS_BUILD)$(SNAPSHOTS)snapshot.run.js
+
+DEV_FILES := $(shell find src $(DEV) -name '*.build' -prune -o -print)
+SNAPSHOT_FILES := $(shell find src $(SNAPSHOTS) -name '*.build' -prune -o -name 'frames' -prune -o -print)
+
+.PHONY: log dev test dist
 
 log:
 	touch $(LOG_FILE); tail --follow $(LOG_FILE)
 
+dist:
+	rm -rf $(DIST)
+	npx tsc
+
 $(DEV_ENTRY): $(DEV_FILES)
+	rm -rf $(DEV_BUILD)
 	npx tsc -p $(DEV)
 
 $(SNAPSHOTS_ENTRY): $(SNAPSHOT_FILES)
+	rm -rf $(SNAPSHOTS_BUILD)
 	npx tsc -p $(SNAPSHOTS)
 
 dev: $(DEV_ENTRY)
@@ -39,6 +50,6 @@ snapshots-refresh: $(SNAPSHOTS_ENTRY)
 snapshots-inspect: $(SNAPSHOTS_ENTRY)
 	node $(SNAPSHOTS_ENTRY)
 
-test: $(SNAPSHOT_FILES)
+test:
 	npx vitest --run
-	make snapshots-test
+	$(MAKE) snapshots-test
