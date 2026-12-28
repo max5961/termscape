@@ -1,12 +1,13 @@
 import { describe, test, expect, beforeEach } from "vitest";
 import { CoreElement } from "../../src/core/CoreElement.js";
 import { DomElement } from "../../src/dom/DomElement.js";
+import { Specs } from "../../src/dom/specs/Specs.js";
 
 describe("VirtualStyle & ShadowStyle", () => {
     const shell = undefined as unknown as DomElement;
     let core: CoreElement;
     beforeEach(() => {
-        core = new CoreElement(shell, {});
+        core = new CoreElement(shell, Specs.Box);
     });
 
     describe("Wide & Narrow", () => {
@@ -316,7 +317,8 @@ describe("VirtualStyle & ShadowStyle", () => {
     describe("default styles", () => {
         test("Wide { margin: 5 }", () => {
             const core = new CoreElement(shell, {
-                margin: 5,
+                ...Specs.Box,
+                DefaultStyle: { margin: 5 },
             });
 
             expect(core.virtual.margin).toBe(5);
@@ -334,7 +336,8 @@ describe("VirtualStyle & ShadowStyle", () => {
 
         test("Middle { marginY: 5 }", () => {
             const core = new CoreElement(shell, {
-                marginY: 5,
+                ...Specs.Box,
+                DefaultStyle: { marginY: 5 },
             });
 
             expect(core.virtual.marginY).toBe(5);
@@ -347,13 +350,20 @@ describe("VirtualStyle & ShadowStyle", () => {
         });
 
         test("Narrow { marginTop: 5 }", () => {
-            const core = new CoreElement(shell, { marginTop: 5 });
+            const core = new CoreElement(shell, {
+                ...Specs.Box,
+                DefaultStyle: { marginTop: 5 },
+            });
             expect(core.virtual.marginTop).toBe(5);
             expect(core.shadow.marginTop).toBe(5);
         });
 
         test("N5 - W1 - Nx w/ defaults", () => {
-            const core = new CoreElement(shell, { marginTop: 10 });
+            // const core = new CoreElement(shell, { marginTop: 10 });
+            const core = new CoreElement(shell, {
+                ...Specs.Box,
+                DefaultStyle: { marginTop: 10 },
+            });
 
             core.virtual.marginTop = 5;
             core.virtual.margin = 1;
@@ -374,7 +384,8 @@ describe("VirtualStyle & ShadowStyle", () => {
 
     describe("style setter", () => {
         test("set without defaults", () => {
-            const core = new CoreElement(shell, {});
+            // const core = new CoreElement(shell, {});
+            const core = new CoreElement(shell, { ...Specs.Box, DefaultStyle: {} });
 
             core.virtual.__setStyle({
                 margin: 1,
@@ -394,7 +405,11 @@ describe("VirtualStyle & ShadowStyle", () => {
         });
 
         test("set with defaults", () => {
-            const core = new CoreElement(shell, { marginTop: 5 });
+            // const core = new CoreElement(shell, { marginTop: 5 });
+            const core = new CoreElement(shell, {
+                ...Specs.Box,
+                DefaultStyle: { marginTop: 5 },
+            });
 
             core.virtual.__setStyle({ margin: 1 });
 
@@ -412,7 +427,8 @@ describe("VirtualStyle & ShadowStyle", () => {
         });
 
         test("setting does not carry over from last set", () => {
-            const core = new CoreElement(shell, {});
+            // const core = new CoreElement(shell, {});
+            const core = new CoreElement(shell, { ...Specs.Box, DefaultStyle: {} });
 
             core.virtual.__setStyle({
                 marginTop: 5,
@@ -439,7 +455,8 @@ describe("VirtualStyle & ShadowStyle", () => {
     describe("toggle", () => {
         let core: CoreElement;
         beforeEach(() => {
-            core = new CoreElement(shell, {});
+            // core = new CoreElement(shell, {});
+            core = new CoreElement(shell, { ...Specs.Box, DefaultStyle: {} });
         });
 
         test("toggle backgroundColor", () => {

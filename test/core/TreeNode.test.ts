@@ -2,6 +2,7 @@ import { describe, test, expect, beforeEach } from "vitest";
 import { CoreElement } from "../../src/core/CoreElement.js";
 import { CoreRootElement } from "../../src/core/CoreRootElement.js";
 import { DomElement } from "../../src/dom/DomElement.js";
+import { Specs } from "../../src/dom/specs/Specs.js";
 
 describe("TreeNode", () => {
     const shell = undefined as unknown as DomElement;
@@ -14,13 +15,13 @@ describe("TreeNode", () => {
         f: CoreElement;
 
     beforeEach(() => {
-        root = new CoreRootElement(shell, { startOnCreate: false });
-        a = new CoreElement(shell, {});
-        b = new CoreElement(shell, {});
-        c = new CoreElement(shell, {});
-        d = new CoreElement(shell, {});
-        e = new CoreElement(shell, {});
-        f = new CoreElement(shell, {});
+        root = new CoreRootElement(shell, Specs.Root, { startOnCreate: false });
+        a = new CoreElement(shell, Specs.Box);
+        b = new CoreElement(shell, Specs.Box);
+        c = new CoreElement(shell, Specs.Box);
+        d = new CoreElement(shell, Specs.Box);
+        e = new CoreElement(shell, Specs.Box);
+        f = new CoreElement(shell, Specs.Box);
     });
 
     describe("appendChild", () => {
