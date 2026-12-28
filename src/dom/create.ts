@@ -8,7 +8,6 @@ import type { ConfigureElement } from "./types.js";
 
 export class Create {
     root = (setup: RuntimeSetup = {}) => {
-        //
         return new RootElement(setup);
     };
 

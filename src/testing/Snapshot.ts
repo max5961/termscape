@@ -245,7 +245,9 @@ export namespace Snapshot {
             });
 
             const fpath = path.join(this.config.path.src.root, "case-names.d.ts");
-            fs.writeFileSync(fpath, contents, "utf-8");
+            if (!fs.existsSync(fpath) || fs.readFileSync(fpath, "utf-8") !== contents) {
+                fs.writeFileSync(fpath, contents, "utf-8");
+            }
         }
 
         private async runCase(fpath: string, opts?: RunCaseOpts) {

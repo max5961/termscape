@@ -11,15 +11,15 @@
         "./dist"
     ],
     "scripts": {
-        "log": "touch console.log && tail --follow console.log",
-        "dev": "tsc -p ./dev && node ./dev/.build/dev/main.js",
-        "vitest:test": "vitest",
-        "snapshot:create": "tsc -p ./snapshots && node ./snapshots/.build/snapshots/snapshot.run.js --create",
-        "snapshot:test": "tsc-watch -p ./snapshots --onSuccess 'node ./snapshots/.build/snapshots/snapshot.run.js --test'",
-        "snapshot:refresh": "tsc -p ./snapshots && node ./snapshots/.build/snapshots/snapshot.run.js --refresh",
-        "snapshot:sync": "tsc -p ./snapshots && node ./snapshots/.build/snapshots/snapshot.run.js --sync",
-        "snapshot:inspect": "tsc -p ./snapshots && node ./snapshots/.build/snapshots/snapshot.run.js",
-        "test": "npx vitest --run; tsc -p ./snapshots && node ./snapshots/.build/snapshots/snapshot.run.js --test"
+        "log": "make log",
+        "dev": "make dev",
+        "snapshots:create": "make snapshots-create",
+        "snapshots:test": "make snapshots-test",
+        "snapshots:test:watch": "make snapshots-test-watch",
+        "snapshots:sync": "make snapshots-sync",
+        "snapshots:refresh": "make snapshots-refresh",
+        "snapshots:inspect": "make snapshots-inspect",
+        "test": "make test"
     },
     "type": "module",
     "keywords": [
