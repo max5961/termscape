@@ -55,12 +55,12 @@ export const Borders = {
         ["║", " ", "║"],
         ["╚", "═", "╝"],
     ]),
-    doubleY: createBox([
+    doubleX: createBox([
         ["╒", "═", "╕"],
         ["│", " ", "│"],
         ["╘", "═", "╛"],
     ]),
-    doubleX: createBox([
+    doubleY: createBox([
         ["╓", "─", "╖"],
         ["║", " ", "║"],
         ["╙", "─", "╜"],
