@@ -46,6 +46,8 @@ const __narrowToMiddle = {
     paddingRight: "paddingX",
 } as const satisfies { [_ in keyof INarrowStyle]: keyof IMiddleStyle };
 
-export const middleToWide = new BiMap(__middleToWide);
-export const narrowToWide = new BiMap(__narrowToWide);
-export const narrowToMiddle = new BiMap(__narrowToMiddle);
+export const Fallback = {
+    narrowToWide: new BiMap(__narrowToWide),
+    narrowToMiddle: new BiMap(__narrowToMiddle),
+    middleToWide: new BiMap(__narrowToWide),
+} as const;

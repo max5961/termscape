@@ -1,4 +1,4 @@
-import { narrowToWide, narrowToMiddle, middleToWide } from "./FallbackMap.js";
+import { Fallback } from "./FallbackMap.js";
 import type { ShadowStyle } from "./ShadowStyle.js";
 import type {
     IMiddleStyle,
@@ -9,21 +9,17 @@ import type {
 } from "./IStyle.js";
 import type { RequiredPartial } from "./types.js";
 
-type Setter = 3 | 2 | 1;
-
 export class VirtualStyle implements RequiredPartial<IStyle> {
     private __values: IStyle;
     private __defaults: Readonly<IStyle>;
     private __active: Set<keyof IStyle>;
     private __shadow: IShadowStyle;
-    private __setterHistory: Map<keyof INarrowStyle, Setter>;
 
     constructor(defaults: IStyle, shadow: ShadowStyle) {
         this.__defaults = defaults;
         this.__values = {};
         this.__active = new Set();
         this.__shadow = shadow;
-        this.__setterHistory = new Map();
 
         for (const key in this.__defaults) {
             // @ts-expect-error the key/value correlation is valid
@@ -39,103 +35,23 @@ export class VirtualStyle implements RequiredPartial<IStyle> {
         }
     }
 
-    private __setNarrow<T extends keyof INarrowStyle>(
+    private __getFallbackValueFromNarrow<T extends keyof INarrowStyle>(
         style: T,
-        value: INarrowStyle[T],
-        setter: Setter = 1,
-    ) {
-        this.__setterHistory.set(style, setter);
-        const resolved = this.__resolveNarrow(style, value, setter);
-
-        // We can only set virtual when the setter is 1, meaning it was set from the style directly
-        if (setter === 1) {
-            // explicit set to undefined -> use default
-            if (value === undefined && this.__defaults[style] !== undefined) {
-                this.__values[style] = this.__defaults[style];
-                // explicit set to not undefined -> use value (resolveNarrow has a branch just like this that returns early the value)
-            } else if (value !== undefined) {
-                this.__values[style] = value;
-                // value is undefined, so we need to explicitly clean up and undefine it in virtual
-            } else {
-                this.__values[style] = undefined;
-            }
-        }
-
-        this.__trackActive(style, this.__values[style]);
-        this.__shadow[style] = resolved;
-    }
-
-    private __setNarrowFromWide<T extends keyof INarrowStyle>(
-        style: T,
-        value: INarrowStyle[T],
-    ) {
-        const prevSetter = this.__setterHistory.get(style);
-        if (prevSetter === undefined || prevSetter > 2) {
-            this.__setNarrow(style, value, 3);
-        }
-    }
-
-    private __setNarrowFromMiddle<T extends keyof INarrowStyle>(
-        style: T,
-        value: INarrowStyle[T],
-    ) {
-        if (this.__values[style] === undefined) {
-            this.__setNarrow(style, value, 2);
-        }
-    }
-
-    private __setIndependent<T extends keyof IShadowStyle>(
-        style: T,
-        value: IShadowStyle[T],
-    ) {
-        const resolved = this.__resolveIndependent(style, value);
-        if (this.__values[style] !== resolved) {
-            this.__values[style] = resolved;
-            this.__shadow[style] = resolved;
-        }
-    }
-
-    private __resolveNarrow<T extends keyof INarrowStyle>(
-        style: T,
-        value: INarrowStyle[T],
-        setter: Setter,
     ): INarrowStyle[T] {
-        // The value is set and is being set directly
-        if (value !== undefined && setter === 1) {
-            return value;
-        }
-
-        if (value === undefined) {
-            const dft = this.__defaults[style];
-            if (dft !== undefined) return dft;
-
-            const middleFallbackStyle = NarrowFallbackMap[style][Fallback.Middle];
-            if (middleFallbackStyle && this.__values[middleFallbackStyle]) {
-                return this.__values[middleFallbackStyle] as INarrowStyle[T];
-            }
-
-            // @ts-expect-error some styles do not have a wide fallback, but we explicitly check for this.
-            const wideFallbackStyle = NarrowFallbackMap[style][
-                Fallback.Wide
-            ] as keyof IWideStyle;
-            if (wideFallbackStyle) {
-                return this.__values[wideFallbackStyle] as INarrowStyle[T];
-            }
-            return undefined;
-        }
-
-        return value;
+        // prettier-ignore
+        return (
+            this.__values[Fallback.narrowToMiddle.get(style as any) ?? ""] ??
+            this.__values[Fallback.narrowToWide.get(style) ?? ""]
+        ) as INarrowStyle[T];
     }
 
-    private __resolveIndependent<T extends keyof IShadowStyle>(
+    private __getFallbackValueFromMiddle<T extends keyof IMiddleStyle>(
         style: T,
-        value: IShadowStyle[T],
-    ) {
-        if (value === undefined) {
-            value = this.__defaults[style];
-        }
-        this.__trackActive(style, value);
-        return value;
+    ): IMiddleStyle[T] {
+        // prettier-ignore
+        return (
+            this.__values[Fallback.middleToWide.get(style as any) ?? ""]
+        ) as IMiddleStyle[T];
     }
 
     private __resolveMiddle<T extends keyof IMiddleStyle>(
@@ -143,28 +59,55 @@ export class VirtualStyle implements RequiredPartial<IStyle> {
         value: IMiddleStyle[T],
     ) {
         if (value === undefined) {
-            if (this.__defaults[style] !== undefined) {
-                value = this.__defaults[style];
-            } else {
-                const wideFallbackStyle = MiddleFallbackMap[style];
-                if (wideFallbackStyle !== undefined) {
-                    value = this.__values[wideFallbackStyle];
-                } else {
-                    value = undefined;
-                }
-            }
+            value = this.__getFallbackValueFromMiddle(style);
         }
-
         this.__trackActive(style, value);
         return value;
     }
 
-    private __resolveWide<T extends keyof IWideStyle>(style: T, value: IWideStyle[T]) {
+    private __setNarrowDirectly<T extends keyof INarrowStyle>(
+        style: T,
+        value: INarrowStyle[T],
+    ) {
+        const resolvedVirtual = value === undefined ? this.__defaults[style] : value;
+        const resolvedShadow =
+            resolvedVirtual === undefined
+                ? this.__getFallbackValueFromNarrow(style)
+                : resolvedVirtual;
+
+        this.__trackActive(style, resolvedVirtual);
+        if (this.__values[style] !== resolvedVirtual) {
+            this.__values[style] = resolvedVirtual;
+            this.__shadow[style] = resolvedShadow;
+        }
+    }
+
+    private __refreshNarrowIndirectly<T extends keyof INarrowStyle>(style: T) {
+        if (this.__values[style] !== undefined) return;
+        this.__shadow[style] = this.__getFallbackValueFromNarrow(style);
+    }
+
+    private __resolveIndependent<T extends keyof IWideStyle | keyof IShadowStyle>(
+        style: T,
+        value: any,
+    ) {
         if (value === undefined) {
-            value = this.__defaults[style];
+            value = this.__defaults[style] as any;
         }
         this.__trackActive(style, value);
         return value;
+    }
+
+    private __setIndependent<T extends keyof IShadowStyle>(
+        style: T,
+        value: IShadowStyle[T],
+    ) {
+        const resolvedVirtual = this.__resolveIndependent(style, value);
+        this.__trackActive(style, resolvedVirtual);
+        if (this.__values[style] !== resolvedVirtual) {
+            this.__values[style] = resolvedVirtual;
+            this.__shadow[style] = resolvedVirtual;
+        }
     }
 
     public __setStyle(next: IStyle): void {
@@ -265,16 +208,13 @@ export class VirtualStyle implements RequiredPartial<IStyle> {
         return this.__values.margin;
     }
     set margin(v) {
-        const resolved = this.__resolveWide("margin", v);
-        if (this.__shorthandIsEqual(this.__values.margin, resolved)) return;
-
+        const resolved = this.__resolveIndependent("margin", v);
+        if (this.__values.margin === resolved) return;
         this.__values.margin = resolved;
-        const [top, right, bottom, left] = this.__expandShorthand(resolved);
-
-        this.__setNarrowFromWide("marginTop", top);
-        this.__setNarrowFromWide("marginRight", right);
-        this.__setNarrowFromWide("marginBottom", bottom);
-        this.__setNarrowFromWide("marginLeft", left);
+        this.__refreshNarrowIndirectly("marginTop");
+        this.__refreshNarrowIndirectly("marginRight");
+        this.__refreshNarrowIndirectly("marginLeft");
+        this.__refreshNarrowIndirectly("marginBottom");
     }
 
     get marginX() {
@@ -285,8 +225,8 @@ export class VirtualStyle implements RequiredPartial<IStyle> {
         if (this.__values.marginX === resolved) return;
 
         this.__values.marginX = resolved;
-        this.__setNarrowFromMiddle("marginLeft", resolved);
-        this.__setNarrowFromMiddle("marginRight", resolved);
+        this.__refreshNarrowIndirectly("marginLeft");
+        this.__refreshNarrowIndirectly("marginRight");
     }
 
     get marginY() {
@@ -297,52 +237,50 @@ export class VirtualStyle implements RequiredPartial<IStyle> {
         if (this.__values.marginY === resolved) return;
 
         this.__values.marginY = resolved;
-        this.__setNarrowFromMiddle("marginTop", resolved);
-        this.__setNarrowFromMiddle("marginBottom", resolved);
+        this.__refreshNarrowIndirectly("marginTop");
+        this.__refreshNarrowIndirectly("marginBottom");
     }
 
     get marginTop() {
         return this.__values.marginTop;
     }
     set marginTop(v) {
-        this.__setNarrow("marginTop", v);
+        this.__setNarrowDirectly("marginTop", v);
     }
 
     get marginBottom() {
         return this.__values.marginBottom;
     }
     set marginBottom(v) {
-        this.__setNarrow("marginBottom", v);
+        this.__setNarrowDirectly("marginBottom", v);
     }
 
     get marginLeft() {
         return this.__values.marginLeft;
     }
     set marginLeft(v) {
-        this.__setNarrow("marginLeft", v);
+        this.__setNarrowDirectly("marginLeft", v);
     }
 
     get marginRight() {
         return this.__values.marginRight;
     }
     set marginRight(v) {
-        this.__setNarrow("marginRight", v);
+        this.__setNarrowDirectly("marginRight", v);
     }
 
     get padding() {
         return this.__values.padding;
     }
     set padding(v) {
-        const resolved = this.__resolveWide("padding", v);
-        if (this.__shorthandIsEqual(this.__values.padding, resolved)) return;
+        const resolved = this.__resolveIndependent("padding", v);
+        if (this.__values.padding === resolved) return;
 
         this.__values.padding = resolved;
-        const [top, right, bottom, left] = this.__expandShorthand(resolved);
-
-        this.__setNarrowFromWide("paddingTop", top);
-        this.__setNarrowFromWide("paddingRight", right);
-        this.__setNarrowFromWide("paddingBottom", bottom);
-        this.__setNarrowFromWide("paddingLeft", left);
+        this.__refreshNarrowIndirectly("paddingTop");
+        this.__refreshNarrowIndirectly("paddingRight");
+        this.__refreshNarrowIndirectly("paddingBottom");
+        this.__refreshNarrowIndirectly("paddingLeft");
     }
 
     get paddingX() {
@@ -353,8 +291,8 @@ export class VirtualStyle implements RequiredPartial<IStyle> {
         if (this.__values.paddingX === resolved) return;
 
         this.__values.paddingX = resolved;
-        this.__setNarrowFromMiddle("paddingLeft", resolved);
-        this.__setNarrowFromMiddle("paddingRight", resolved);
+        this.__refreshNarrowIndirectly("paddingLeft");
+        this.__refreshNarrowIndirectly("paddingRight");
     }
 
     get paddingY() {
@@ -365,36 +303,36 @@ export class VirtualStyle implements RequiredPartial<IStyle> {
         if (this.__values.paddingY === resolved) return;
 
         this.__values.paddingY = resolved;
-        this.__setNarrowFromMiddle("paddingTop", resolved);
-        this.__setNarrowFromMiddle("paddingBottom", resolved);
+        this.__refreshNarrowIndirectly("paddingTop");
+        this.__refreshNarrowIndirectly("paddingBottom");
     }
 
     get paddingTop() {
         return this.__values.paddingTop;
     }
     set paddingTop(v) {
-        this.__setNarrow("paddingTop", v);
+        this.__setNarrowDirectly("paddingTop", v);
     }
 
     get paddingBottom() {
         return this.__values.paddingBottom;
     }
     set paddingBottom(v) {
-        this.__setNarrow("paddingBottom", v);
+        this.__setNarrowDirectly("paddingBottom", v);
     }
 
     get paddingLeft() {
         return this.__values.paddingLeft;
     }
     set paddingLeft(v) {
-        this.__setNarrow("paddingLeft", v);
+        this.__setNarrowDirectly("paddingLeft", v);
     }
 
     get paddingRight() {
         return this.__values.paddingRight;
     }
     set paddingRight(v) {
-        this.__setNarrow("paddingRight", v);
+        this.__setNarrowDirectly("paddingRight", v);
     }
 
     get position() {
@@ -481,26 +419,26 @@ export class VirtualStyle implements RequiredPartial<IStyle> {
         return this.__values.gap;
     }
     set gap(v) {
-        const resolved = this.__resolveWide("gap", v);
+        const resolved = this.__resolveIndependent("gap", v);
         if (this.__values.gap === resolved) return;
 
         this.__values.gap = resolved;
-        this.__setNarrowFromWide("rowGap", resolved);
-        this.__setNarrowFromWide("columnGap", resolved);
+        this.__refreshNarrowIndirectly("rowGap");
+        this.__refreshNarrowIndirectly("columnGap");
     }
 
     get columnGap() {
         return this.__values.columnGap;
     }
     set columnGap(v) {
-        this.__setNarrow("columnGap", v);
+        this.__setNarrowDirectly("columnGap", v);
     }
 
     get rowGap() {
         return this.__values.rowGap;
     }
     set rowGap(v) {
-        this.__setNarrow("rowGap", v);
+        this.__setNarrowDirectly("rowGap", v);
     }
 
     get zIndex() {
@@ -542,12 +480,12 @@ export class VirtualStyle implements RequiredPartial<IStyle> {
         return this.__values.overflow;
     }
     set overflow(v) {
-        const resolved = this.__resolveWide("overflow", v);
+        const resolved = this.__resolveIndependent("overflow", v);
         if (this.__values.overflow === resolved) return;
 
         this.__values.overflow = resolved;
-        this.__setNarrowFromWide("overflowX", resolved);
-        this.__setNarrowFromWide("overflowY", resolved);
+        this.__refreshNarrowIndirectly("overflowX");
+        this.__refreshNarrowIndirectly("overflowY");
     }
 
     get overflowX() {
@@ -568,129 +506,133 @@ export class VirtualStyle implements RequiredPartial<IStyle> {
         return this.__values.borderStyle;
     }
     set borderStyle(v) {
-        const resolved = this.__resolveWide("borderStyle", v);
+        const resolved = this.__resolveIndependent("borderStyle", v);
         if (this.__values.borderStyle === resolved) return;
 
         this.__values.borderStyle = resolved;
         this.__shadow.borderStyle = resolved;
 
-        const bool = !!resolved;
-        this.__setNarrowFromWide("borderTop", bool);
-        this.__setNarrowFromWide("borderBottom", bool);
-        this.__setNarrowFromWide("borderLeft", bool);
-        this.__setNarrowFromWide("borderRight", bool);
+        // this is a problem because it breaks our rule...so we are now assigning
+        // borderStyle values to what should be booleans....the benefit is that
+        // we SHOULD make it borderTopStyle instead of borderTop and this would
+        // technically be more versatile, while also going along with the current
+        // design flow
+        this.__refreshNarrowIndirectly("borderTop");
+        this.__refreshNarrowIndirectly("borderBottom");
+        this.__refreshNarrowIndirectly("borderLeft");
+        this.__refreshNarrowIndirectly("borderRight");
     }
 
     get borderTop() {
         return this.__values.borderTop;
     }
     set borderTop(v) {
-        this.__setNarrow("borderTop", v);
+        this.__setNarrowDirectly("borderTop", v);
     }
 
     get borderBottom() {
         return this.__values.borderBottom;
     }
     set borderBottom(v) {
-        this.__setNarrow("borderBottom", v);
+        this.__setNarrowDirectly("borderBottom", v);
     }
 
     get borderLeft() {
         return this.__values.borderLeft;
     }
     set borderLeft(v) {
-        this.__setNarrow("borderLeft", v);
+        this.__setNarrowDirectly("borderLeft", v);
     }
 
     get borderRight() {
         return this.__values.borderRight;
     }
     set borderRight(v) {
-        this.__setNarrow("borderRight", v);
+        this.__setNarrowDirectly("borderRight", v);
     }
 
     get borderColor() {
         return this.__values.borderColor;
     }
     set borderColor(v) {
-        const resolved = this.__resolveWide("borderColor", v);
+        const resolved = this.__resolveIndependent("borderColor", v);
         if (this.__values.borderColor === resolved) return;
 
         this.__values.borderColor = resolved;
-        this.__setNarrowFromWide("borderTopColor", resolved);
-        this.__setNarrowFromWide("borderBottomColor", resolved);
-        this.__setNarrowFromWide("borderLeftColor", resolved);
-        this.__setNarrowFromWide("borderRightColor", resolved);
+        this.__refreshNarrowIndirectly("borderTopColor");
+        this.__refreshNarrowIndirectly("borderBottomColor");
+        this.__refreshNarrowIndirectly("borderLeftColor");
+        this.__refreshNarrowIndirectly("borderRightColor");
     }
 
     get borderTopColor() {
         return this.__values.borderTopColor;
     }
     set borderTopColor(v) {
-        this.__setNarrow("borderTopColor", v);
+        this.__setNarrowDirectly("borderTopColor", v);
     }
 
     get borderBottomColor() {
         return this.__values.borderBottomColor;
     }
     set borderBottomColor(v) {
-        this.__setNarrow("borderBottomColor", v);
+        this.__setNarrowDirectly("borderBottomColor", v);
     }
 
     get borderLeftColor() {
         return this.__values.borderLeftColor;
     }
     set borderLeftColor(v) {
-        this.__setNarrow("borderLeftColor", v);
+        this.__setNarrowDirectly("borderLeftColor", v);
     }
 
     get borderRightColor() {
         return this.__values.borderRightColor;
     }
     set borderRightColor(v) {
-        this.__setNarrow("borderRightColor", v);
+        this.__setNarrowDirectly("borderRightColor", v);
     }
 
     get borderDimColor() {
         return this.__values.borderDimColor;
     }
     set borderDimColor(v) {
-        const resolved = this.__resolveWide("borderDimColor", v);
+        const resolved = this.__resolveIndependent("borderDimColor", v);
         if (this.__values.borderDimColor === resolved) return;
 
         this.__values.borderDimColor = resolved;
-        this.__setNarrowFromWide("borderTopDimColor", resolved);
-        this.__setNarrowFromWide("borderBottomDimColor", resolved);
-        this.__setNarrowFromWide("borderLeftDimColor", resolved);
-        this.__setNarrowFromWide("borderRightDimColor", resolved);
+        this.__refreshNarrowIndirectly("borderTopDimColor");
+        this.__refreshNarrowIndirectly("borderBottomDimColor");
+        this.__refreshNarrowIndirectly("borderLeftDimColor");
+        this.__refreshNarrowIndirectly("borderRightDimColor");
     }
 
     get borderTopDimColor() {
         return this.__values.borderTopDimColor;
     }
     set borderTopDimColor(v) {
-        this.__setNarrow("borderTopDimColor", v);
+        this.__setNarrowDirectly("borderTopDimColor", v);
     }
 
     get borderBottomDimColor() {
         return this.__values.borderBottomDimColor;
     }
     set borderBottomDimColor(v) {
-        this.__setNarrow("borderBottomDimColor", v);
+        this.__setNarrowDirectly("borderBottomDimColor", v);
     }
 
     get borderLeftDimColor() {
         return this.__values.borderLeftDimColor;
     }
     set borderLeftDimColor(v) {
-        this.__setNarrow("borderLeftDimColor", v);
+        this.__setNarrowDirectly("borderLeftDimColor", v);
     }
 
     get borderRightDimColor() {
         return this.__values.borderRightDimColor;
     }
     set borderRightDimColor(v) {
-        this.__setNarrow("borderRightDimColor", v);
+        this.__setNarrowDirectly("borderRightDimColor", v);
     }
 
     get color() {

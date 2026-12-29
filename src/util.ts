@@ -85,9 +85,16 @@ export class BiMap<K extends PropertyKey, V extends PropertyKey> {
         return this._forward.get(key)!;
     }
 
+    public has(key: PropertyKey) {
+        return this._forward.has(key as K);
+    }
+
     public inverse = {
         get: (key: V): K => {
             return this._inverse.get(key)!;
+        },
+        has: (key: V) => {
+            return this._inverse.has(key as V);
         },
     } as const;
 }
@@ -114,6 +121,9 @@ export class BiMapWithDefaults<
         get: (key?: V): K => {
             if (key === undefined) return this._dft[0];
             return this._inverse.get(key) ?? this._dft[0];
+        },
+        has: (key: V) => {
+            return this._inverse.has(key as V);
         },
     } as const;
 }

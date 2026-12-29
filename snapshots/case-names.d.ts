@@ -45,6 +45,7 @@ export type CaseNames =
     "flex-style.flex-wrap.nowrap" |
     "flex-style.flex-wrap.wrap-reverse" |
     "flex-style.flex-wrap.wrap" |
+    "flex-style.gap" |
     "flex-style.justify-content.center" |
     "flex-style.justify-content.flex-end" |
     "flex-style.justify-content.flex-start" |

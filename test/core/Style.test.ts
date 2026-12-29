@@ -186,7 +186,7 @@ describe("VirtualStyle & ShadowStyle", () => {
             expect(core.shadow.marginRight).toBe(1);
         });
 
-        test("foo", () => {
+        test("W2 - N0 - N1 - Nx - Wx gap", () => {
             core.virtual.gap = 2;
             core.virtual.rowGap = 0;
             core.virtual.columnGap = 0;
@@ -203,7 +203,7 @@ describe("VirtualStyle & ShadowStyle", () => {
             expect(core.shadow.columnGap).toBe(undefined);
         });
 
-        test("bar", () => {
+        test("W2 - N0 - N1 - Nx - Wx margin", () => {
             core.virtual.margin = 2;
             core.virtual.marginTop = 0;
             core.virtual.marginTop = 1;
