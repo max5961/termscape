@@ -26,11 +26,21 @@ export namespace Specs {
 
     export namespace Text {
         export type Style = DomStyle.Text;
-        export type Props = DomStyle.Text;
+        export type Props = DomProps.Text;
     }
     export const Text: ShellSpec = {
         DefaultStyle: DefaultStyles.Text,
         DefaultProps: DefaultProps.Text,
         Draw: Draw.Text,
     } as const;
+
+    export namespace Line {
+        export type Style = DomStyle.Line;
+        export type Props = DomProps.Line;
+    }
+    export const Line: ShellSpec = {
+        DefaultStyle: DefaultStyles.Line,
+        DefaultProps: DefaultProps.Line,
+        Draw: Draw.Line,
+    };
 }

@@ -1,6 +1,7 @@
 import type { DrawFn } from "../../Types.js";
 import { background, clearBackground } from "./background.js";
 import { borders } from "./borders.js";
+import { line } from "./line.js";
 import { titles } from "./titles.js";
 
 export const DrawEffect = {
@@ -8,6 +9,7 @@ export const DrawEffect = {
     clearBackground,
     borders,
     titles,
+    line,
 
     standardBox: (core, canvas, isLowestLayer) => {
         DrawEffect.background(core, canvas, isLowestLayer);

@@ -6,7 +6,6 @@ import type { Grid } from "../canvas/types.js";
 import type { CoreRootElement } from "../CoreRootElement.js";
 import { StateChange } from "../renderer/RenderStateChange.js";
 import { DrawOrder } from "./DrawOrder.js";
-import { logger } from "../../util.js";
 
 export class Compositor {
     private readonly root: CoreRootElement;

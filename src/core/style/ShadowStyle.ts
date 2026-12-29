@@ -422,7 +422,6 @@ export class ShadowStyle implements RequiredPartial<IShadowStyle> {
     set columnGap(v) {
         if (this.values.columnGap === v) return;
         this.values.columnGap = v;
-
         this.yogaNode.setGap(Yg.GUTTER_COLUMN, v ?? 0);
         this.core.root.scheduleRender(StateChange.Layout);
     }

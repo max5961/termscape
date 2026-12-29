@@ -14,4 +14,8 @@ export class DefaultProps {
     public static readonly Text: IProps = {
         ...DefaultProps.DomElement,
     };
+
+    public static readonly Line: IProps = {
+        ...DefaultProps.DomElement,
+    };
 }

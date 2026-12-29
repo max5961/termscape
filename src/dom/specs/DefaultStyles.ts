@@ -24,4 +24,8 @@ export class DefaultStyles {
         ...DefaultStyles.DomElement,
         wrap: "wrap",
     };
+
+    public static readonly Line: IStyle = {
+        ...DefaultStyles.DomElement,
+    };
 }

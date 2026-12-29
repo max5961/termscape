@@ -83,6 +83,11 @@ export class Pen {
         this.pos.y = this.canvas.corner.y + y;
     };
 
+    public moveToGlobal = (x: number, y: number) => {
+        this.pos.x = x;
+        this.pos.y = y;
+    };
+
     public moveToCorner = (corner: "tl" | "tr" | "bl" | "br") => {
         if (corner === "tl") {
             this.pos.x = this.canvas.corner.x;

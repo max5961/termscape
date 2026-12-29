@@ -2,17 +2,28 @@ import type { IProps } from "../core/props/IProps.js";
 import type { RuntimeSetup } from "../Types.js";
 import { BoxElement } from "./BoxElement.js";
 import type { DomElement } from "./DomElement.js";
+import { LineElement } from "./LineElement.js";
 import { RootElement } from "./RootElement.js";
 import type { Specs } from "./specs/Specs.js";
 import type { ConfigureElement } from "./types.js";
 
 export class Create {
-    root = (setup: RuntimeSetup = {}) => {
+    public root = (setup: RuntimeSetup = {}) => {
         return new RootElement(setup);
     };
 
-    box = (config?: ConfigureElement<Specs.Box.Style, Specs.Box.Props, BoxElement>) => {
+    public box = (
+        config?: ConfigureElement<Specs.Box.Style, Specs.Box.Props, BoxElement>,
+    ) => {
         const elem = new BoxElement();
+        applyConfig(elem, config as ConfigureElement);
+        return elem;
+    };
+
+    public line = (
+        config?: ConfigureElement<Specs.Line.Style, Specs.Line.Props, LineElement>,
+    ) => {
+        const elem = new LineElement();
         applyConfig(elem, config as ConfigureElement);
         return elem;
     };

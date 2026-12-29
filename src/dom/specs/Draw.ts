@@ -6,6 +6,10 @@ export const Draw = {
         DrawEffect.standardBox(core, canvas, isLowestLayer);
     },
 
+    Line: (core, canvas) => {
+        DrawEffect.line(core, canvas);
+    },
+
     Root: (_core, _canvas) => {},
 
     Text: (_core, _canvas) => {

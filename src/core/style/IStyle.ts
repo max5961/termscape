@@ -213,13 +213,18 @@ export interface ITextStyle extends IAnsiEffectStyle {
     align?: "left" | "center" | "right";
 }
 
+export interface ILineStyle {
+    length?: number | string;
+    direction?: "row" | "column";
+}
+
 // prettier-ignore
 export interface IShadowStyle extends 
     INarrowStyle,
     IDimensionStyle,
     IFlexStyle,
     ITextStyle,
-    IBackgroundStyle 
+    IBackgroundStyle
 {
     // borderStyle needs to exist in both shadow and wide
     borderStyle?: IWideEdgeStyle["borderStyle"];
@@ -235,5 +240,5 @@ export interface IStyle extends
     IBackgroundStyle,
     IOverflowStyle,
     IEdgeStyle,
-    ITextStyle 
+    ITextStyle
 {}
