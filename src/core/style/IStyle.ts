@@ -214,8 +214,8 @@ export interface ITextStyle extends IAnsiEffectStyle {
 }
 
 export interface ILineStyle {
-    length?: number | string;
-    direction?: "row" | "column";
+    lineStyle?: "inherit";
+    connect?: boolean;
 }
 
 // prettier-ignore

@@ -88,6 +88,13 @@ export class Pen {
         this.pos.y = y;
     };
 
+    public readCharUnderPen = () => {
+        const token = this.grid[this.pos.y][this.pos.x];
+        if (typeof token === "string") return token;
+        if (typeof token === "undefined") return "";
+        return token.char;
+    };
+
     public moveToCorner = (corner: "tl" | "tr" | "bl" | "br") => {
         if (corner === "tl") {
             this.pos.x = this.canvas.corner.x;

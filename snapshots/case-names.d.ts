@@ -52,6 +52,8 @@ export type CaseNames =
     "flex-style.justify-content.space-around" |
     "flex-style.justify-content.space-between" |
     "flex-style.justify-content.space-evenly" |
+    "line-element.changes-direction-with-parent-flex-value" |
+    "line-element.changes-style-with-parent-borderstyle-value" |
     "margin.margin-bottom" |
     "margin.margin-left" |
     "margin.margin-right" |
