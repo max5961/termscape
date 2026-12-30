@@ -88,11 +88,35 @@ export class Pen {
         this.pos.y = y;
     };
 
-    public readCharUnderPen = () => {
-        const token = this.grid[this.pos.y][this.pos.x];
+    public getGlobalPos = () => {
+        return { x: this.pos.x, y: this.pos.y };
+    };
+
+    public readCharAtGlobalPos = (x: number, y: number) => {
+        const token = this.grid[x]?.[y];
         if (typeof token === "string") return token;
         if (typeof token === "undefined") return "";
         return token.char;
+    };
+
+    public peek = () => {
+        return this.readCharAtGlobalPos(this.pos.y, this.pos.x);
+    };
+
+    public peekUp = () => {
+        return this.readCharAtGlobalPos(this.pos.y - 1, this.pos.x);
+    };
+
+    public peekDown = () => {
+        return this.readCharAtGlobalPos(this.pos.y + 1, this.pos.x);
+    };
+
+    public peekLeft = () => {
+        return this.readCharAtGlobalPos(this.pos.y, this.pos.x - 1);
+    };
+
+    public peekRight = () => {
+        return this.readCharAtGlobalPos(this.pos.y, this.pos.x + 1);
     };
 
     public moveToCorner = (corner: "tl" | "tr" | "bl" | "br") => {

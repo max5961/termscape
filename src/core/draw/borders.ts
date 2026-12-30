@@ -1,5 +1,5 @@
 import type { DrawFn } from "../../Types.js";
-import { getBorder } from "../Boxes.js";
+import { createBox, type BorderMap, Boxes } from "./BoxMap.js";
 
 export const borders: DrawFn = (core, canvas) => {
     if (!core.shadow.borderStyle) return;
@@ -50,3 +50,10 @@ export const borders: DrawFn = (core, canvas) => {
         }).draw(map.left, "u", height - 2);
     }
 };
+
+function getBorder(key: keyof typeof Boxes | BorderMap) {
+    if (Array.isArray(key)) {
+        return createBox(key);
+    }
+    return Boxes[key];
+}

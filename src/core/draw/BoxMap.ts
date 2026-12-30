@@ -28,20 +28,19 @@ export function createBox(chars: BorderMap): Border {
     } as const;
 }
 
-function createMap<T extends string>(map: Record<T, BorderMap>): Record<string, T> {
-    const result: Record<string, T> = {};
-    for (const key in map) {
-        const chars = map[key];
-        for (let i = 0; i < chars.length; ++i) {
-            for (let j = 0; j < chars[i].length; ++j) {
-                const c = chars[i][j][0];
+function createCharSet(...borders: BorderMap[]): Set<string> {
+    const set = new Set<string>();
+    for (const border of borders) {
+        for (let i = 0; i < border.length; ++i) {
+            for (let j = 0; j < border[i].length; ++j) {
+                const c = border[i][j][0];
                 if (c && c !== " ") {
-                    result[c] = key;
+                    set.add(c);
                 }
             }
         }
     }
-    return result;
+    return set;
 }
 
 const round: BorderMap = [
@@ -64,12 +63,12 @@ const double: BorderMap = [
     ["║", " ", "║"],
     ["╚", "═", "╝"],
 ] as const;
-const doubleY: BorderMap = [
+const doubleX: BorderMap = [
     ["╒", "═", "╕"],
     ["│", " ", "│"],
     ["╘", "═", "╛"],
 ] as const;
-const doubleX: BorderMap = [
+const doubleY: BorderMap = [
     ["╓", "─", "╖"],
     ["║", " ", "║"],
     ["╙", "─", "╜"],
@@ -102,17 +101,107 @@ export const Boxes = {
     block: createBox(block),
 } as const;
 
-export const BorderHash = createMap<keyof typeof Boxes>({
-    // include these but since there is overlap, include them first so that overlapping
-    // characters overwrite their values with non ambiguous border types
+export const borderCharSet = createCharSet(
     round,
-    doubleX,
-    doubleY,
-
     single,
     bold,
     double,
+    doubleY,
+    doubleX,
     classic1,
     classic2,
     block,
-});
+);
+
+export const Connectors: Record<
+    keyof typeof Boxes,
+    {
+        left: string;
+        right: string;
+        top: string;
+        bottom: string;
+        tbConnect: string;
+        lrConnect: string;
+    }
+> = {
+    round: {
+        top: "┬",
+        bottom: "┴",
+        left: "├",
+        right: "┤",
+        tbConnect: "┼",
+        lrConnect: "┼",
+    },
+
+    single: {
+        top: "┬",
+        bottom: "┴",
+        left: "├",
+        right: "┤",
+        tbConnect: "┼",
+        lrConnect: "┼",
+    },
+
+    bold: {
+        top: "┳",
+        bottom: "┻",
+        right: "┫",
+        left: "┣",
+        tbConnect: "╋",
+        lrConnect: "╋",
+    },
+
+    double: {
+        top: "╦",
+        bottom: "╩",
+        left: "╠",
+        right: "╣",
+        tbConnect: "╬",
+        lrConnect: "╬",
+    },
+
+    doubleX: {
+        top: "╤",
+        bottom: "╧",
+        right: "╡",
+        left: "╞",
+        tbConnect: "╪",
+        lrConnect: "╪",
+    },
+
+    doubleY: {
+        top: "╥",
+        bottom: "╨",
+        left: "╟",
+        right: "╢",
+        tbConnect: "╫",
+        lrConnect: "╫",
+    },
+
+    classic1: {
+        top: "+",
+        bottom: "+",
+        right: "+",
+        left: "+",
+        tbConnect: "+",
+        lrConnect: "+",
+    },
+
+    classic2: {
+        top: "+",
+        bottom: "+",
+        right: "+",
+        left: "+",
+        tbConnect: "+",
+        lrConnect: "+",
+    },
+
+    block: {
+        top: "█",
+        bottom: "█",
+        right: "█",
+        left: "█",
+        tbConnect: "█",
+        lrConnect: "█",
+    },
+} as const;
