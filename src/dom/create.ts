@@ -1,5 +1,6 @@
 import type { IProps } from "../core/props/IProps.js";
 import type { RuntimeSetup } from "../Types.js";
+import { BookElement } from "./BookElement.js";
 import { BoxElement } from "./BoxElement.js";
 import type { DomElement } from "./DomElement.js";
 import { LineElement } from "./LineElement.js";
@@ -24,6 +25,14 @@ export class Create {
         config?: ConfigureElement<Specs.Line.Style, Specs.Line.Props, LineElement>,
     ) => {
         const elem = new LineElement();
+        applyConfig(elem, config as ConfigureElement);
+        return elem;
+    };
+
+    public book = (
+        config?: ConfigureElement<Specs.Box.Style, Specs.Box.Props, BookElement>,
+    ) => {
+        const elem = new BookElement();
         applyConfig(elem, config as ConfigureElement);
         return elem;
     };
