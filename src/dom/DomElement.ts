@@ -8,7 +8,10 @@ export interface IDomTreeOperations {
     appendChild(child: DomElement): void;
     removeChild(child: DomElement): void;
     insertBefore(child: DomElement, beforeChild: DomElement): void;
-    replaceChildren(nextChildren: (DomElement | undefined | null)[]): void;
+    replaceChildren(
+        nextChildren: (DomElement | undefined | null)[],
+        freeRecursive?: boolean,
+    ): void;
     get parentElement(): DomElement | undefined;
     get firstElementChild(): DomElement | undefined;
     get lastElementChild(): DomElement | undefined;
@@ -68,8 +71,14 @@ export abstract class DomElement<
         }
     }
 
-    replaceChildren(nextChildren: (DomElement | undefined | null)[]): void {
-        this._core.treeNode.replaceChildren(nextChildren.map((c) => c?._core));
+    replaceChildren(
+        nextChildren: (DomElement | undefined | null)[],
+        freeRecursive?: boolean,
+    ): void {
+        this._core.treeNode.replaceChildren(
+            nextChildren.map((c) => c?._core),
+            freeRecursive,
+        );
     }
 
     get parentElement() {

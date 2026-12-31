@@ -1,5 +1,6 @@
 import termscape, { Termscape } from "../../src/index.js";
 import { describe, test, expect, beforeAll, beforeEach } from "vitest";
+import { DomElement } from "../../src/public-types.js";
 
 describe("BookElement", () => {
     let book: Termscape.BookElement;
@@ -19,6 +20,8 @@ describe("BookElement", () => {
         e = termscape.create.box({ setup: (self) => self.setProp("id", "e") });
         f = termscape.create.box({ setup: (self) => self.setProp("id", "f") });
     });
+
+    const map = (c: DomElement[]) => c.map((c) => c.getProp("id"));
 
     test("no children", () => {
         expect(book.children).toEqual([]);
@@ -95,19 +98,27 @@ describe("BookElement", () => {
         expect(book.currentPage?.getProp("id")).toBe(undefined);
     });
 
-    test.skip("children getter returns all children, despite only 1 child actually attached", () => {
+    test("children getter returns all children, despite only 1 child actually attached", () => {
         book.appendChild(a);
         book.appendChild(b);
         book.appendChild(c);
 
-        expect(book.children.map((c) => c.getProp("id"))).toEqual(["a", "b", "c"]);
+        expect(map(book.children)).toEqual(["a", "b", "c"]);
     });
 
-    test.skip("replaceChildren", () => {
+    test("replaceChildren", () => {
         book.appendChild(a);
         book.appendChild(b);
         book.appendChild(c);
+        book.replaceChildren([d, undefined, null, e, f]);
+        expect(map(book.children)).toEqual(["d", "e", "f"]);
+    });
 
-        // book.replaceChildren()
+    test("correct child is mounted", () => {
+        book.appendChild(a);
+        book.appendChild(b);
+        book.appendChild(c);
+        book.goTo(b);
+        expect(book._core.treeNode.children[0]?.props.getProp("id")).toBe("b");
     });
 });

@@ -1,4 +1,4 @@
-import { TreeNode } from "./TreeNode.js";
+import { TreeNode, type ITreeMaster } from "./TreeNode.js";
 import { CoreTreeNode } from "./CoreTreeNode.js";
 import type { CoreElement } from "../CoreElement.js";
 
@@ -17,6 +17,10 @@ export class BookTreeNode extends TreeNode implements IBookControl<CoreElement> 
         super(...args);
         this._facade = new CoreTreeNode();
         this._idx = 0;
+    }
+
+    get facadeChildren() {
+        return this._facade.children as readonly CoreElement[];
     }
 
     get currentPage(): CoreElement | undefined {
@@ -79,5 +83,20 @@ export class BookTreeNode extends TreeNode implements IBookControl<CoreElement> 
         }
         this._facade.remove(child);
         this.updatePageAfterTreeMutation();
+    }
+
+    override replaceChildren(
+        children: (CoreElement | undefined | null)[],
+        freeRecursive?: boolean,
+    ): void {
+        for (let i = this.facadeChildren.length - 1; i >= 0; --i) {
+            const yogaNode = this.facadeChildren[i].yogaNode;
+            this.remove(this.facadeChildren[i], this.facadeChildren.length - 1);
+            if (freeRecursive) {
+                yogaNode.freeRecursive();
+            }
+        }
+
+        children.forEach((c) => c && this.insert(c));
     }
 }

@@ -4,9 +4,11 @@ import { CoreTreeNode } from "./CoreTreeNode.js";
 import { PortalTreeNode } from "./PortalTreeNode.js";
 import { YogaTreeNode } from "./YogaTreeNode.js";
 
-interface ITreeMaster<T> extends ITreeNode<T> {
-    parentElement: T | undefined;
-    children: Readonly<T[]>;
+export interface ITreeMaster<T> extends ITreeNode<T> {
+    get parentElement(): T | undefined;
+    get firstElementChild(): T | undefined;
+    get lastElementChild(): T | undefined;
+    get children(): Readonly<T[]>;
 }
 
 export class TreeNode implements ITreeNode<CoreElement>, ITreeMaster<CoreElement> {
@@ -60,5 +62,13 @@ export class TreeNode implements ITreeNode<CoreElement>, ITreeMaster<CoreElement
 
     get children(): readonly CoreElement[] {
         return this._tree.children;
+    }
+
+    get firstElementChild(): CoreElement | undefined {
+        return this._tree.children[0];
+    }
+
+    get lastElementChild(): CoreElement | undefined {
+        return this._tree.children[this._tree.children.length - 1];
     }
 }

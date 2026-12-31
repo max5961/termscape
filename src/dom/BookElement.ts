@@ -35,4 +35,21 @@ export class BookElement
         return this._core.treeNode.goTo(typeof page === "number" ? page : page._core)
             ?.shell;
     }
+
+    // These getters must be overridden so that the Dom reflects the facade of
+    // children, rather than the actual child attached to the tree (page).  This
+    // is better than forcing each TreeNode class to return a "realChildren" variable
+    // and remembering to use that during rendering.
+
+    override get firstElementChild(): DomElement<keyof IStyle, keyof IProps> {
+        return this._core.treeNode.facadeChildren[0]?.shell;
+    }
+    override get lastElementChild(): DomElement<keyof IStyle, keyof IProps> {
+        return this._core.treeNode.facadeChildren[
+            this._core.treeNode.facadeChildren.length - 1
+        ]?.shell;
+    }
+    override get children(): DomElement<keyof IStyle, keyof IProps>[] {
+        return this._core.treeNode.facadeChildren.map((c) => c.shell);
+    }
 }
