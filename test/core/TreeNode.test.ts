@@ -143,7 +143,6 @@ describe("TreeNode", () => {
     });
 
     describe("shell methods", () => {
-        let root: Termscape.RootElement;
         let a: Termscape.BoxElement;
         let b: Termscape.BoxElement;
         let c: Termscape.BoxElement;
@@ -152,7 +151,6 @@ describe("TreeNode", () => {
         let f: Termscape.BoxElement;
 
         beforeEach(() => {
-            root = termscape.create.root({ startOnCreate: false });
             a = termscape.create.box({ setup: (self) => self.setProp("id", "a") });
             b = termscape.create.box({ setup: (self) => self.setProp("id", "b") });
             c = termscape.create.box({ setup: (self) => self.setProp("id", "c") });

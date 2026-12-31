@@ -24,11 +24,11 @@ export class BookTreeNode extends TreeNode implements IBookControl<CoreElement> 
     }
 
     forward(n: number): CoreElement | undefined {
-        return this.displacePage(n);
+        return this.displacePage(Math.abs(n));
     }
 
     backward(n: number): CoreElement | undefined {
-        return this.displacePage(-n);
+        return this.displacePage(-Math.abs(n));
     }
 
     goTo(page: number | CoreElement): CoreElement | undefined {
