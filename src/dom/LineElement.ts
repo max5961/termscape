@@ -1,8 +1,8 @@
 import { CoreElement } from "../core/CoreElement.js";
-import { DomElement } from "./DomElement.js";
+import { DomElementLeaf } from "./DomElementLeaf.js";
 import { Specs } from "./specs/Specs.js";
 
-export class LineElement extends DomElement<Specs.Line.Style, Specs.Line.Props> {
+export class LineElement extends DomElementLeaf<Specs.Line.Style, Specs.Line.Props> {
     /** @internal */
     public override readonly _core: CoreElement;
 

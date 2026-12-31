@@ -1,32 +1,31 @@
 import type { IProps } from "../core/props/IProps.js";
 import type { RuntimeSetup } from "../Types.js";
+import type { DomElement } from "./DomElement.js";
+import type { Specs } from "./specs/Specs.js";
+import type { Configure, ConfigureLeaf } from "./types.js";
 import { BookElement } from "./BookElement.js";
 import { BoxElement } from "./BoxElement.js";
-import type { DomElement } from "./DomElement.js";
 import { LineElement } from "./LineElement.js";
-import type { ParentDomElement } from "./ParentDomElement.js";
 import { RootElement } from "./RootElement.js";
-import type { Specs } from "./specs/Specs.js";
-import type { Configure, ConfigureParent } from "./types.js";
 
 export const create = {
     root: (setup: RuntimeSetup = {}) => {
         return new RootElement(setup);
     },
 
-    box: (config?: ConfigureParent<Specs.Box.Style, Specs.Box.Props, BoxElement>) => {
+    box: (config?: Configure<Specs.Box.Style, Specs.Box.Props, BoxElement>) => {
         const elem = new BoxElement();
         configure(elem, config);
         return elem;
     },
 
-    line: (config?: Configure<Specs.Line.Style, Specs.Line.Props, LineElement>) => {
+    line: (config?: ConfigureLeaf<Specs.Line.Style, Specs.Line.Props, LineElement>) => {
         const elem = new LineElement();
         configure(elem, config);
         return elem;
     },
 
-    book: (config?: ConfigureParent<Specs.Box.Style, Specs.Box.Props, BookElement>) => {
+    book: (config?: Configure<Specs.Box.Style, Specs.Box.Props, BookElement>) => {
         const elem = new BookElement();
         configure(elem, config);
         return elem;
@@ -54,7 +53,7 @@ function configure(elem: DomElement, config: any) {
         const children = (
             Array.isArray(config.children) ? config.children : config.children()
         ) as DomElement[];
-        children.forEach((child) => (elem as ParentDomElement).appendChild(child));
+        children.forEach((child) => elem.appendChild(child));
     }
 
     config.setup?.(elem);

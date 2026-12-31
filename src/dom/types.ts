@@ -12,8 +12,9 @@ import type {
     ITextStyle,
 } from "../core/style/IStyle.js";
 import type { DrawFn } from "../Types.js";
+import type { _Omit } from "../util.js";
 import { DomElement } from "./DomElement.js";
-import type { ParentDomElement } from "./ParentDomElement.js";
+import type { DomElementLeaf } from "./DomElementLeaf.js";
 
 export type Configure<
     S extends keyof IStyle = keyof IStyle,
@@ -22,15 +23,16 @@ export type Configure<
 > = {
     style?: Style<S>;
     props?: Props<P>;
+    children?: DomElement[] | (() => DomElement[]);
     setup?: (self: E) => unknown;
-    parent?: ParentDomElement;
+    parent?: DomElement;
 };
 
-export type ConfigureParent<
+export type ConfigureLeaf<
     S extends keyof IStyle = keyof IStyle,
     P extends keyof IProps = keyof IProps,
-    E extends DomElement = DomElement,
-> = ConfigureWith<{ children?: DomElement[] | (() => DomElement[]) }, S, P, E>;
+    E extends DomElementLeaf = DomElementLeaf,
+> = _Omit<Configure<S, P, E>, "children">;
 
 export type ConfigureWith<
     W extends object,

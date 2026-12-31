@@ -3,14 +3,14 @@ import { Specs } from "./specs/Specs.js";
 import type { TaskOp } from "../core/TaskQueue.js";
 import type { IRuntime, RuntimeSetup } from "../Types.js";
 import type { CoreTestRootElement } from "../testing/TestRoot.js";
-import { ParentDomElement } from "./ParentDomElement.js";
+import { DomElement } from "./DomElement.js";
 
 interface IRootElement {
     readonly runtime: IRuntime;
 }
 
 export abstract class AbstractRootElement
-    extends ParentDomElement<Specs.Root.Style, Specs.Root.Props>
+    extends DomElement<Specs.Root.Style, Specs.Root.Props>
     implements IRootElement
 {
     /** @internal */

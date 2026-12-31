@@ -1,8 +1,8 @@
 import { CoreElement } from "../core/CoreElement.js";
-import { ParentDomElement } from "./ParentDomElement.js";
+import { DomElement } from "./DomElement.js";
 import { Specs } from "./specs/Specs.js";
 
-export class BoxElement extends ParentDomElement<Specs.Box.Style, Specs.Box.Props> {
+export class BoxElement extends DomElement<Specs.Box.Style, Specs.Box.Props> {
     /** @internal */
     public override readonly _core: CoreElement;
 

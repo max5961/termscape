@@ -2,12 +2,11 @@ import { CoreBookElement } from "../core/CoreBookElement.js";
 import type { IProps } from "../core/props/IProps.js";
 import type { IStyle } from "../core/style/IStyle.js";
 import type { IBookControl } from "../core/tree/BookTreeNode.js";
-import type { DomElement } from "./DomElement.js";
-import { ParentDomElement } from "./ParentDomElement.js";
+import { DomElement } from "./DomElement.js";
 import { Specs } from "./specs/Specs.js";
 
 export class BookElement
-    extends ParentDomElement<Specs.Box.Style, Specs.Box.Props>
+    extends DomElement<Specs.Box.Style, Specs.Box.Props>
     implements IBookControl<DomElement>
 {
     /** @internal */
