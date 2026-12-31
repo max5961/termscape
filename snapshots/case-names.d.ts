@@ -5,6 +5,10 @@ export type CaseNames =
     "background.backgroundstyle.backgroundstylecolor" |
     "background.backgroundstyle.with-background-color-and-background-style-color" |
     "background.clearbackground" |
+    "book.backward" |
+    "book.forward" |
+    "book.go-to-element-argument" |
+    "book.go-to-index" |
     "boxes.background-color" |
     "boxes.background.absolutely-positioned-boxes-clear-background-to-allow-for-overlay" |
     "boxes.borders.border-top-bottom-left-right" |
@@ -54,6 +58,7 @@ export type CaseNames =
     "flex-style.justify-content.space-evenly" |
     "line-element.changes-direction-with-parent-flex-value" |
     "line-element.changes-style-with-parent-borderstyle-value" |
+    "line-element.changes-style-with-respect-to-parents-border-style" |
     "margin.margin-bottom" |
     "margin.margin-left" |
     "margin.margin-right" |
