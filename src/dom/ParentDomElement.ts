@@ -50,7 +50,8 @@ export abstract class ParentDomElement<
         return this._core.treeNode.children[0]?.shell;
     }
     get lastElementChild() {
-        return this._core.treeNode.children[this._core.treeNode.children.length]?.shell;
+        return this._core.treeNode.children[this._core.treeNode.children.length - 1]
+            ?.shell;
     }
     get children() {
         return this._core.treeNode.children.map((c) => c.shell);

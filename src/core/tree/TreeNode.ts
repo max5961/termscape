@@ -24,8 +24,10 @@ export class TreeNode implements ITreeNode<CoreElement>, ITreeMaster<CoreElement
     }
 
     insert(child: CoreElement, idx?: number): void {
-        const indexOf = this._tree.insert(child, idx);
-        this._yoga.insert(child.treeNode._yoga, indexOf);
+        const hasChild = this._tree.has(child);
+        const indexOf = this._tree.insert(child, idx, hasChild);
+
+        this._yoga.insert(child.treeNode._yoga, indexOf, hasChild);
         this._portal.insert(child.treeNode._portal);
         child.treeNode._parentElement = this._core;
     }

@@ -11,7 +11,10 @@ export class YogaTreeNode implements ITreeNode<YogaTreeNode> {
         this._node = node;
     }
 
-    insert(child: YogaTreeNode, idx: number): void {
+    insert(child: YogaTreeNode, idx: number, hasChild: boolean): void {
+        if (hasChild) {
+            this.remove(child, undefined, false);
+        }
         this._node.insertChild(child._node, idx);
     }
 

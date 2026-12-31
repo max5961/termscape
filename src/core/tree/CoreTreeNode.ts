@@ -18,9 +18,9 @@ export class CoreTreeNode implements ITreeNode<CoreElement> {
         return this._members.has(child);
     }
 
-    insert(child: CoreElement, idx?: number): number {
-        if (this._members.has(child)) {
-            this.remove(child);
+    insert(child: CoreElement, idx?: number, hasChild?: boolean): number {
+        if (hasChild) {
+            this.remove(child); // idx correlates to insertion index, not removal index
         }
         this._members.add(child);
 
