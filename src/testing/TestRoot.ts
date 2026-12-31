@@ -20,7 +20,8 @@ export class CoreTestRootElement extends CoreRootElement {
 }
 
 export class TestRootElement extends AbstractRootElement {
-    protected override readonly _core: CoreTestRootElement;
+    /** @internal */
+    public override readonly _core: CoreTestRootElement;
     protected override _runtimeController: IRuntime;
     private readonly frames: Frames;
 

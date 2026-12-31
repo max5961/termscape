@@ -1,19 +1,20 @@
 import { CoreRootElement } from "../core/CoreRootElement.js";
-import { DomElement } from "./DomElement.js";
 import { Specs } from "./specs/Specs.js";
 import type { TaskOp } from "../core/TaskQueue.js";
 import type { IRuntime, RuntimeSetup } from "../Types.js";
 import type { CoreTestRootElement } from "../testing/TestRoot.js";
+import { ParentDomElement } from "./ParentDomElement.js";
 
 interface IRootElement {
     readonly runtime: IRuntime;
 }
 
 export abstract class AbstractRootElement
-    extends DomElement<Specs.Root.Style, Specs.Root.Props>
+    extends ParentDomElement<Specs.Root.Style, Specs.Root.Props>
     implements IRootElement
 {
-    protected abstract override readonly _core: CoreRootElement | CoreTestRootElement;
+    /** @internal */
+    public abstract override readonly _core: CoreRootElement | CoreTestRootElement;
     protected abstract readonly _runtimeController: IRuntime;
 
     public get runtime() {
@@ -42,7 +43,8 @@ export abstract class AbstractRootElement
 }
 
 export class RootElement extends AbstractRootElement {
-    protected override readonly _core: CoreRootElement;
+    /** @internal */
+    public override readonly _core: CoreRootElement;
     protected override readonly _runtimeController: IRuntime;
 
     constructor(setup: RuntimeSetup) {

@@ -3,7 +3,8 @@ import { DomElement } from "./DomElement.js";
 import { Specs } from "./specs/Specs.js";
 
 export class LineElement extends DomElement<Specs.Line.Style, Specs.Line.Props> {
-    protected override readonly _core: CoreElement;
+    /** @internal */
+    public override readonly _core: CoreElement;
 
     constructor() {
         super();

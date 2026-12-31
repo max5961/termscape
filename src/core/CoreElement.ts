@@ -3,7 +3,7 @@ import type { DrawFn, ThisifyFirstParam, YogaNode } from "../Types.js";
 import type { DomElement } from "../dom/DomElement.js";
 import type { ShellSpec } from "../dom/types.js";
 import { RootEmulator } from "./RootEmulator.js";
-import { TreeNode } from "./TreeNode.js";
+import { TreeNode } from "./tree/TreeNode.js";
 import type { Canvas } from "./canvas/Canvas.js";
 import type { IProps } from "./props/IProps.js";
 import { Props } from "./props/Props.js";

@@ -5,7 +5,6 @@ import type {
     IEdgeStyle,
     IFlexStyle,
     IGapStyle,
-    ILineStyle,
     IMarginStyle,
     IOverflowStyle,
     IPaddingStyle,
@@ -13,19 +12,44 @@ import type {
     ITextStyle,
 } from "../core/style/IStyle.js";
 import type { DrawFn } from "../Types.js";
-import type { DomElement } from "./DomElement.js";
+import { DomElement } from "./DomElement.js";
+import type { ParentDomElement } from "./ParentDomElement.js";
 
-export interface ConfigureElement<
+export type Configure<
     S extends keyof IStyle = keyof IStyle,
     P extends keyof IProps = keyof IProps,
-    E extends DomElement = DomElement<S, P>,
-> {
-    children?: DomElement[] | (() => DomElement[]);
+    E extends DomElement = DomElement,
+> = {
     style?: Style<S>;
     props?: Props<P>;
     setup?: (self: E) => unknown;
-    parent?: DomElement;
-}
+    parent?: ParentDomElement;
+};
+
+export type ConfigureParent<
+    S extends keyof IStyle = keyof IStyle,
+    P extends keyof IProps = keyof IProps,
+    E extends DomElement = DomElement,
+> = ConfigureWith<{ children?: DomElement[] | (() => DomElement[]) }, S, P, E>;
+
+export type ConfigureWith<
+    W extends object,
+    S extends keyof IStyle = keyof IStyle,
+    P extends keyof IProps = keyof IProps,
+    E extends DomElement = DomElement,
+> = Configure<S, P, E> & W;
+
+// export type ConfigureElement<
+//     S extends keyof IStyle = keyof IStyle,
+//     P extends keyof IProps = keyof IProps,
+//     E extends ParentDomElement = ParentDomElement<S, P>,
+// > = {
+//     style?: Style<S>;
+//     props?: Props<P>;
+//     setup?: (self: E) => unknown;
+//     children?: DomElement[] | (() => DomElement[]);
+//     parent?: ParentDomElement;
+// };
 
 export type ShellSpec = {
     DefaultStyle: IStyle;
