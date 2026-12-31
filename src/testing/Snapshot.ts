@@ -58,6 +58,7 @@ export namespace Snapshot {
         CaseData & { initStdout?: { rows: number; columns: number } };
 
     type RunCaseOpts = { getFileStemOnly: boolean };
+    type Result = { stem: string; pass: boolean; skipped: boolean };
 
     export async function run(config: ConfigSetup): Promise<Runner> {
         const cli: Record<string, Command> = {
@@ -314,7 +315,7 @@ export namespace Snapshot {
         }
 
         private async getTestResults(map: Record<string, string>) {
-            const results = [] as { stem: string; pass: boolean; skipped: boolean }[];
+            const results = [] as Result[];
 
             for (const stem in map) {
                 const fpath = path.join(this.config.path.build.cases, stem + ".js");
@@ -323,11 +324,24 @@ export namespace Snapshot {
                 if (!skipped) {
                     frames.writeToFile(".actual");
                 }
-                results.push({
+
+                const r: Result = {
                     stem: map[stem],
                     pass: !skipped && this.compareFrames(stem),
                     skipped,
-                });
+                };
+                results.push(r);
+
+                if (skipped) {
+                    console.log(
+                        `  ${Ansi.color.yellow}󰈑 ${Ansi.effects.strikethrough}${r.stem}${Ansi.reset + Ansi.color.yellow} [skipped]${Ansi.reset}`,
+                    );
+                    continue;
+                }
+
+                const ansi = r.pass ? Ansi.color.green : Ansi.color.red;
+                const sym = r.pass ? "✔" : "✗";
+                console.log(`  ${ansi}${sym} ${r.stem}${Ansi.reset}`);
             }
 
             return results;
@@ -348,7 +362,7 @@ export namespace Snapshot {
             );
         }
 
-        private printResults(results: Awaited<ReturnType<Runner["getTestResults"]>>) {
+        private printResults(results: Result[]) {
             const count = {
                 pass: [] as string[],
                 fail: [] as string[],
@@ -358,20 +372,11 @@ export namespace Snapshot {
             results.forEach((r) => {
                 if (r.skipped) {
                     count.skipped.push(r.stem);
-                    console.log(
-                        `  ${Ansi.color.yellow}󰈑 ${Ansi.effects.strikethrough}${r.stem}${Ansi.reset + Ansi.color.yellow} [skipped]${Ansi.reset}`,
-                    );
                     return;
                 }
 
                 if (r.pass) count.pass.push(r.stem);
                 else count.fail.push(r.stem);
-
-                // PRINT RESULTS OF EACH CASE IN RUNNING ORDER
-                const ansi = r.pass ? Ansi.color.green : Ansi.color.red;
-                const sym = r.pass ? "✔" : "✗";
-
-                console.log(`  ${ansi}${sym} ${r.stem}${Ansi.reset}`);
             });
 
             // PRINT FAILED TESTS BEFORE FINAL COUNT
