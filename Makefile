@@ -12,7 +12,8 @@ SNAPSHOTS_ENTRY := $(SNAPSHOTS_BUILD)$(SNAPSHOTS)snapshot.run.js
 DEV_FILES := $(shell find src $(DEV) -name '*.build' -prune -o -print)
 SNAPSHOT_FILES := $(shell find src $(SNAPSHOTS) -name '*.build' -prune -o -name 'frames' -prune -o -print)
 
-.PHONY: log dev test dist
+.PHONY: log dist dev test snapshots-create snapshots-test snapshots-test-watch \
+	snapshots-sync snapshots-refresh snapshots-inspect
 
 log:
 	touch $(LOG_FILE); tail --follow $(LOG_FILE)
