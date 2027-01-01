@@ -41,15 +41,6 @@ const drawColumn = (border: BorderStyle, canvas: Canvas, parent: CoreElement) =>
     handleEdge(pen, border, "tb");
     pen.moveToGlobal(canvas.corner.x, pcanvas.corner.y + pcanvas.ygHeight);
     handleEdge(pen, border, "tb");
-
-    // if (!nearest) return;
-    // pen.moveToGlobal(canvas.corner.x, nearest.canvas!.corner.y);
-    // handleEdge(pen, border, "tb");
-    // pen.moveToGlobal(
-    //     canvas.corner.x,
-    //     nearest.canvas!.corner.y + nearest.canvas!.ygHeight - 1,
-    // );
-    // handleEdge(pen, border, "tb");
 };
 
 const drawRow = (border: BorderStyle, canvas: Canvas, parent: CoreElement) => {
@@ -73,7 +64,7 @@ const drawRow = (border: BorderStyle, canvas: Canvas, parent: CoreElement) => {
     handleEdge(pen, border, "lr");
 };
 
-/** [up, down, left, right] */
+/** @returns [up, down, left, right] */
 function adjBorders(pen: Pen) {
     return [
         borderCharSet.has(pen.peekUp()),

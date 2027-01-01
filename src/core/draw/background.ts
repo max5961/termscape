@@ -1,5 +1,5 @@
 import type { DrawFn } from "../../Types.js";
-import { BackgroundCharacter } from "../Boxes.js";
+import { BackgroundCharacter } from "./BoxMap.js";
 
 export const background: DrawFn = (core, canvas, isLowestLayer) => {
     if (

@@ -1,3 +1,6 @@
+import type { _Exclude } from "../../util.js";
+import type { IStyle } from "../style/IStyle.js";
+
 type Border = {
     top: string;
     topLeft: string;
@@ -205,3 +208,76 @@ export const Connectors: Record<
         lrConnect: "█",
     },
 } as const;
+
+export const TitleBorders = {
+    ["strikethrough"]: {
+        "─": { left: "", right: "" },
+        "━": { left: "", right: "" },
+        "═": { left: "", right: "" },
+        "▀": { left: "", right: "" },
+        "-": { left: "", right: "" },
+    },
+    ["capped"]: {
+        "─": { left: "┤", right: "├" },
+        "━": { left: "┫", right: "┣" },
+        "═": { left: "╣", right: "╠" },
+        "▀": { left: "", right: "" },
+        "-": { left: "|", right: "|" },
+    },
+    ["capped-reverse"]: {
+        "─": { left: "┼", right: "┼" },
+        "━": { left: "╋", right: "╋" },
+        "═": { left: "╬", right: "╬" },
+        "▀": { left: "", right: "" },
+        "-": { left: "+", right: "+" },
+    },
+    ["bracket-top"]: {
+        "─": { left: "┘", right: "└" },
+        "━": { left: "┛", right: "┗" },
+        "═": { left: "╝", right: "╚" },
+        "▀": { left: "█", right: "█" },
+        "-": { left: "]", right: "[" },
+    },
+
+    ["bracket-bottom"]: {
+        "─": { left: "┐", right: "┌" },
+        "━": { left: "┓", right: "┏" },
+        "═": { left: "╗", right: "╔" },
+        "▀": { left: "", right: "" },
+        "-": { left: "]", right: "[" },
+    },
+} as const;
+
+export const BackgroundStyleMap = {
+    default: " ",
+    dotted: ".",
+    dashed: "╱",
+    backDashed: "╲",
+    crossHatched: "╳",
+    cross: "┼",
+    crossBold: "╋",
+    crossDouble: "╬",
+    horizontal: "─",
+    horizontalBold: "━",
+    horizontalDouble: "═",
+    vertical: "│",
+    verticalBold: "┃",
+    verticalDouble: "║",
+    verticalDashed: "┆",
+    verticalDashedBold: "┇",
+    squares: "▫",
+    circles: "◦",
+    light: "░",
+    medium: "▒",
+    heavy: "▓",
+    solid: "█",
+} as const;
+
+export type BackgroundStyle = _Exclude<keyof typeof BackgroundStyleMap, "default">;
+
+export const BackgroundCharacter = (s: IStyle["backgroundStyle"]) => {
+    if (typeof s === "string") {
+        return BackgroundStyleMap[s] ?? BackgroundStyleMap.default;
+    }
+    return (s?.char ?? " ")[0];
+};

@@ -1,4 +1,4 @@
-import type { BackgroundStyle, BorderMap } from "../Boxes.js";
+import type { BackgroundStyle, BorderMap } from "../draw/BoxMap.js";
 import type { Color } from "../../Types.js";
 import type { Shorthand, BorderStyle } from "./types.js";
 import type {
@@ -215,6 +215,7 @@ export interface ITextStyle extends IAnsiEffectStyle {
 
 export interface ILineStyle {
     lineStyle?: "inherit";
+    /** @default true */
     connect?: boolean;
 }
 
