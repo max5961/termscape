@@ -706,4 +706,18 @@ export class VirtualStyle implements RequiredPartial<IStyle> {
     set imageNegative(v) {
         this.__setIndependent("imageNegative", v);
     }
+
+    get lineStyle() {
+        return this.__values.lineStyle;
+    }
+    set lineStyle(v) {
+        this.__setIndependent("lineStyle", v);
+    }
+
+    get connect() {
+        return this.__values.connect;
+    }
+    set connect(v) {
+        this.__setIndependent("connect", v);
+    }
 }

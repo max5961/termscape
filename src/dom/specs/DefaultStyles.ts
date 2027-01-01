@@ -26,6 +26,7 @@ export class DefaultStyles {
     };
 
     public static readonly Line: IStyle = {
-        ...DefaultStyles.DomElement,
+        connect: true,
+        lineStyle: "inherit",
     };
 }

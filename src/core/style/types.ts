@@ -1,3 +1,4 @@
+import type { _Exclude } from "../../util.js";
 import type { Boxes } from "../draw/BoxMap.js";
 
 export type RequiredPartial<T extends object> = {
@@ -6,3 +7,8 @@ export type RequiredPartial<T extends object> = {
 
 export type Shorthand<T> = [T] | [T, T] | [T, T, T] | [T, T, T, T];
 export type BorderStyle = keyof typeof Boxes;
+export type LineStyle =
+    | _Exclude<keyof typeof Boxes, "round" | "classic1" | "classic2">
+    | "classic"
+    | "inherit"
+    | { row: string; col: string };

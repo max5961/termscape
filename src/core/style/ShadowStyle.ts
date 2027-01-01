@@ -721,4 +721,22 @@ export class ShadowStyle implements RequiredPartial<IShadowStyle> {
         this.values.imageNegative = v;
         this.core.root.scheduleRender(StateChange.Style);
     }
+
+    get lineStyle() {
+        return this.values.lineStyle;
+    }
+    set lineStyle(v) {
+        if (this.values.lineStyle === v) return;
+        this.values.lineStyle = v;
+        this.core.root.scheduleRender(StateChange.Style);
+    }
+
+    get connect() {
+        return this.values.connect;
+    }
+    set connect(v) {
+        if (this.values.connect === v) return;
+        this.values.connect = v;
+        this.core.root.scheduleRender(StateChange.Style);
+    }
 }

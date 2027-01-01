@@ -9,9 +9,13 @@ export class LineElement extends DomElementLeaf<Specs.Line.Style, Specs.Line.Pro
     constructor() {
         super();
         this._core = new CoreElement(this, Specs.Line);
-        this._core.shadow.height = 1;
-        this._core.shadow.width = 1;
+
+        // set these styles for the lifetime of the element
+        this._core.shadow.display = "flex";
+        this._core.shadow.zIndex = 0;
         this._core.shadow.flexShrink = 0;
         this._core.shadow.flexGrow = 0;
+        this._core.shadow.height = 1;
+        this._core.shadow.width = 1;
     }
 }

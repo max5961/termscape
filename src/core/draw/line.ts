@@ -1,13 +1,22 @@
+import { Yg } from "../../Constants.js";
 import type { DrawFn } from "../../Types.js";
 import type { Canvas } from "../canvas/Canvas.js";
 import type { Pen } from "../canvas/Pen.js";
 import type { CoreElement } from "../CoreElement.js";
 import type { BorderStyle } from "../style/types.js";
-import { borderCharSet, Boxes, Connectors } from "./BoxMap.js";
+import {
+    borderCharSet,
+    Boxes,
+    Connectors,
+    LineCharacterCol,
+    LineCharacterRow,
+} from "./BoxMap.js";
 
 export const line: DrawFn = (core, canvas) => {
     const parent = core.treeNode.parentElement;
     if (!parent) return;
+
+    const connect = core.shadow.lineStyle === "inherit" && !!core.shadow.connect;
 
     const nearest = detectNearestParentWithBorderStyle(parent);
     const border: BorderStyle =
@@ -16,23 +25,40 @@ export const line: DrawFn = (core, canvas) => {
             : "single";
 
     if (parent.shadow.flexDirection === "row") {
-        drawColumn(border, canvas, parent);
+        const char = LineCharacterCol(core.shadow.lineStyle);
+        drawColumn(border, canvas, parent, connect, char);
     } else {
-        drawRow(border, canvas, parent);
+        const char = LineCharacterRow(core.shadow.lineStyle);
+        drawRow(border, canvas, parent, connect, char);
     }
 };
 
-const drawColumn = (border: BorderStyle, canvas: Canvas, parent: CoreElement) => {
+const drawColumn = (
+    border: BorderStyle,
+    canvas: Canvas,
+    parent: CoreElement,
+    connect: boolean,
+    char: string | undefined,
+) => {
+    char ??= Boxes[border].left;
     const pcanvas = parent.canvas!;
     const pen = pcanvas.getPen();
-    const len = pcanvas.ygHeight;
+    const len = connect
+        ? pcanvas.ygHeight
+        : pcanvas.ygHeight -
+          pcanvas.core.yogaNode.getComputedBorder(Yg.EDGE_TOP) -
+          pcanvas.core.yogaNode.getComputedBorder(Yg.EDGE_BOTTOM);
 
-    pen.moveToGlobal(canvas.corner.x, pcanvas.corner.y);
-    const char = Boxes[border].left;
+    const y = connect
+        ? pcanvas.corner.y
+        : pcanvas.corner.y + pcanvas.core.yogaNode.getComputedBorder(Yg.EDGE_TOP);
+
+    pen.moveToGlobal(canvas.corner.x, y);
     for (let i = 0; i < len; ++i) {
         pen.draw(char, "d", 1);
     }
 
+    if (!connect) return;
     pen.moveToGlobal(canvas.corner.x, pcanvas.corner.y);
     handleEdge(pen, border, "tb");
     pen.moveToGlobal(canvas.corner.x, pcanvas.corner.y - 1);
@@ -43,17 +69,32 @@ const drawColumn = (border: BorderStyle, canvas: Canvas, parent: CoreElement) =>
     handleEdge(pen, border, "tb");
 };
 
-const drawRow = (border: BorderStyle, canvas: Canvas, parent: CoreElement) => {
+const drawRow = (
+    border: BorderStyle,
+    canvas: Canvas,
+    parent: CoreElement,
+    connect: boolean,
+    char: string | undefined,
+) => {
+    char ??= Boxes[border].top;
     const pcanvas = parent.canvas!;
     const pen = pcanvas.getPen();
-    const len = pcanvas.ygWidth;
+    const len = connect
+        ? pcanvas.ygWidth
+        : pcanvas.ygWidth -
+          pcanvas.core.yogaNode.getComputedBorder(Yg.EDGE_LEFT) -
+          pcanvas.core.yogaNode.getComputedBorder(Yg.EDGE_RIGHT);
 
-    pen.moveToGlobal(pcanvas.corner.x, canvas.corner.y);
-    const char = Boxes[border].top;
+    const x = connect
+        ? pcanvas.corner.x
+        : pcanvas.corner.x + pcanvas.core.yogaNode.getComputedBorder(Yg.EDGE_LEFT);
+
+    pen.moveToGlobal(x, canvas.corner.y);
     for (let i = 0; i < len; ++i) {
         pen.draw(char, "r", 1);
     }
 
+    if (!connect) return;
     pen.moveToGlobal(pcanvas.corner.x, canvas.corner.y);
     handleEdge(pen, border, "lr");
     pen.moveToGlobal(pcanvas.corner.x - 1, canvas.corner.y);

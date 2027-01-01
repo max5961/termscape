@@ -59,6 +59,12 @@ export type CaseNames =
     "line-element.changes-direction-with-parent-flex-value" |
     "line-element.changes-style-with-parent-borderstyle-value" |
     "line-element.changes-style-with-respect-to-parents-border-style" |
+    "line-element.connect.parent-element-has-padding" |
+    "line-element.line-style-not-set-to-inherit-opts-out-of-connect" |
+    "line-element.line-style-object" |
+    "line-element.line-styles" |
+    "line-element.no-connect" |
+    "line-element.no-connect.parent-element-has-padding" |
     "margin.margin-bottom" |
     "margin.margin-left" |
     "margin.margin-right" |

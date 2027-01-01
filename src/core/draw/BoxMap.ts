@@ -281,3 +281,22 @@ export const BackgroundCharacter = (s: IStyle["backgroundStyle"]) => {
     }
     return (s?.char ?? " ")[0];
 };
+
+export const LineCharacterRow = (s: IStyle["lineStyle"]) => {
+    if (s === "inherit") return;
+    if (typeof s !== "string") {
+        return (s?.row ?? Boxes.single.top)[0];
+    }
+
+    if (s === "classic") return Boxes.classic1.top;
+    return Boxes[s as keyof typeof Boxes].top;
+};
+
+export const LineCharacterCol = (s: IStyle["lineStyle"]) => {
+    if (s === "inherit") return;
+    if (typeof s !== "string") {
+        return (s?.col ?? Boxes.single.left)[0];
+    }
+    if (s === "classic") return Boxes.classic1.left;
+    return Boxes[s as keyof typeof Boxes].left;
+};

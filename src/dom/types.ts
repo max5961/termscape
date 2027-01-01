@@ -5,6 +5,7 @@ import type {
     IEdgeStyle,
     IFlexStyle,
     IGapStyle,
+    ILineStyle,
     IMarginStyle,
     IOverflowStyle,
     IPaddingStyle,
@@ -77,8 +78,7 @@ export namespace DomStyle {
 
     export type Text = keyof ITextStyle;
 
-    // IEdgeStyle is a placeholder for now
-    export type Line = keyof IEdgeStyle;
+    export type Line = keyof ILineStyle;
 }
 
 export namespace DomProps {

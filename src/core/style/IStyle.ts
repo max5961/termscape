@@ -1,6 +1,6 @@
 import type { BackgroundStyle, BorderMap } from "../draw/BoxMap.js";
 import type { Color } from "../../Types.js";
-import type { Shorthand, BorderStyle } from "./types.js";
+import type { Shorthand, BorderStyle, LineStyle } from "./types.js";
 import type {
     AlignContent,
     AlignItems,
@@ -9,6 +9,7 @@ import type {
     FlexWrap,
     JustifyContent,
 } from "./YogaStyleMap.js";
+import type { _Exclude } from "../../util.js";
 
 // -----------------------------------------------------------------------------
 // Wide
@@ -214,8 +215,11 @@ export interface ITextStyle extends IAnsiEffectStyle {
 }
 
 export interface ILineStyle {
-    lineStyle?: "inherit";
-    /** @default true */
+    lineStyle?: LineStyle;
+    /**
+     * @default true
+     * Only effective when `lineStyle` is set to `inherit`
+     * */
     connect?: boolean;
 }
 
@@ -225,7 +229,8 @@ export interface IShadowStyle extends
     IDimensionStyle,
     IFlexStyle,
     ITextStyle,
-    IBackgroundStyle
+    IBackgroundStyle,
+    ILineStyle
 {
     // borderStyle needs to exist in both shadow and wide
     borderStyle?: IWideEdgeStyle["borderStyle"];
@@ -241,5 +246,6 @@ export interface IStyle extends
     IBackgroundStyle,
     IOverflowStyle,
     IEdgeStyle,
-    ITextStyle
+    ITextStyle,
+    ILineStyle
 {}
